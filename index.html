@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101018">
+<title>Football Manager</title>
+<script src="https://tapi.bale.ai/miniapp.js?3"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101018;color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{padding:22px 18px;background:linear-gradient(135deg,#252139,#11111b);border-bottom:1px solid #393044}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:bold;color:#f5c85b}
+.coins{background:#292638;padding:10px 14px;border-radius:20px;color:#f5d477}
+main{padding:18px;max-width:600px;margin:auto}
+.welcome{font-size:20px;font-weight:bold;margin:8px 0}
+.sub{color:#999;font-size:12px;margin-bottom:22px}
+.section-title{font-size:16px;margin:25px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#1d1c29;border:1px solid #343044;border-radius:14px;padding:14px 8px;text-align:center}
+.stat strong{display:block;color:#f4cb66;font-size:21px;margin-bottom:7px}
+.stat span{font-size:11px;color:#aaa}
+.card{background:linear-gradient(145deg,#493b20,#191822 75%);border:1px solid #a8873e;border-radius:17px;padding:18px;display:flex;align-items:center;justify-content:space-between}
+.card small{color:#e6c46c}
+.card h2{margin:9px 0;font-size:20px}
+.rating{font-size:36px;font-weight:bold;color:#f5d477}
+.position{color:#c8bda2;font-size:12px}
+.team{background:#192b25;border:1px solid #315b43;border-radius:18px;padding:18px}
+.pitch{height:220px;border:1px solid #47795a;border-radius:12px;background:repeating-linear-gradient(0deg,#193a2b 0px,#193a2b 54px,#1c412f 54px,#1c412f 108px);display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:12px}
+.line{display:flex;justify-content:space-around;width:100%}
+.player{background:#222b26;border:1px solid #d5b75e;border-radius:9px;padding:7px 10px;text-align:center;font-size:11px;min-width:65px}
+.player b{display:block;color:#f2d174;font-size:14px;margin-bottom:4px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#191823;border-top:1px solid #343044;display:flex;justify-content:space-around;padding:13px 4px calc(13px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:#aaa;font-size:11px;font-family:inherit}
+nav button.active{color:#f5d477}
+footer{height:75px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">⚽ FOOTBALL MANAGER</div>
+  <div class="coins">🪙 <span id="coins">---</span></div>
+ </div>
+</header>
+<main>
+ <div class="welcome">خوش اومدی مدیر! 👑</div>
+ <div class="sub">مدیریت باشگاه و ساختن یک تیم افسانه‌ای</div>
+
+ <div class="stats">
+  <div class="stat"><strong>---</strong><span>قدرت تیم</span></div>
+  <div class="stat"><strong>---</strong><span>رتبه لیگ</span></div>
+  <div class="stat"><strong>---</strong><span>تعداد بازیکن</span></div>
+ </div>
+
+ <div class="section-title">👑 بازیکن ویژه باشگاه</div>
+ <div class="card">
+  <div>
+   <small>LEGENDARY PLAYER</small>
+   <h2>ZINEDINE ZIDANE</h2>
+   <div class="position">هافبک هجومی | CAM</div>
+  </div>
+  <div class="rating">99</div>
+ </div>
+
+ <div class="section-title">🏟️ ترکیب تیم</div>
+ <div class="team">
+  <div class="pitch">
+   <div class="line"><div class="player"><b>ST</b>مهاجم</div><div class="player"><b>ST</b>مهاجم</div></div>
+   <div class="line"><div class="player"><b>CAM</b>هافبک</div></div>
+   <div class="line"><div class="player"><b>CM</b>هافبک</div><div class="player"><b>CM</b>هافبک</div><div class="player"><b>CM</b>هافبک</div></div>
+   <div class="line"><div class="player"><b>CB</b>مدافع</div><div class="player"><b>CB</b>مدافع</div><div class="player"><b>CB</b>مدافع</div></div>
+   <div class="line"><div class="player"><b>GK</b>دروازه‌بان</div></div>
+  </div>
+ </div>
+ <footer></footer>
+</main>
+<nav>
+ <button class="active">🏠<br>خانه</button>
+ <button>👥<br>تیم من</button>
+ <button>🎰<br>گردونه</button>
+ <button>🏆<br>لیگ</button>
+ <button>⚙️<br>تنظیمات</button>
+</nav>
+
+<script>
+window.addEventListener("load", function () {
+    console.log("Bale Mini App SDK:", typeof Bale);
+    console.log("Bale WebApp:", typeof Bale !== "undefined" ? Bale.WebApp : "SDK not loaded");
+});
+</script>
+</body>
+</html>
