@@ -83,13 +83,17 @@ footer{height:75px}
  <button>🏆<br>لیگ</button>
  <button>⚙️<br>تنظیمات</button>
 </nav>
-
-<script>
 window.addEventListener("load", function () {
     try {
         if (window.Bale && Bale.WebApp) {
             Bale.WebApp.ready();
-            console.log("Bale Mini App is ready");
+
+            const initData = Bale.WebApp.initData || "";
+
+            console.log(
+                "Bale SDK ready. initData:",
+                initData ? "AVAILABLE" : "EMPTY"
+            );
         } else {
             console.log("Bale SDK not available");
         }
@@ -100,3 +104,7 @@ window.addEventListener("load", function () {
 </script>
 </body>
 </html>
+0
+
+0
+
