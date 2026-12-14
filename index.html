@@ -89,11 +89,26 @@ window.addEventListener("load", function () {
             Bale.WebApp.ready();
 
             const initData = Bale.WebApp.initData || "";
+const status = document.createElement("div");
+status.style.cssText = `
+    position:fixed;
+    top:10px;
+    left:10px;
+    right:10px;
+    z-index:99999;
+    background:#222;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    font-size:16px;
+    text-align:center;
+`;
 
-            console.log(
-                "Bale SDK ready. initData:",
-                initData ? "AVAILABLE" : "EMPTY"
-            );
+status.textContent = initData
+    ? "BALE SDK: READY | INIT DATA: AVAILABLE"
+    : "BALE SDK: READY | INIT DATA: EMPTY";
+
+document.body.appendChild(status);
         } else {
             console.log("Bale SDK not available");
         }
@@ -104,6 +119,8 @@ window.addEventListener("load", function () {
 </script>
 </body>
 </html>
+0
+
 0
 
 0
