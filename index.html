@@ -86,8 +86,16 @@ footer{height:75px}
 
 <script>
 window.addEventListener("load", function () {
-    console.log("Bale Mini App SDK:", typeof Bale);
-    console.log("Bale WebApp:", typeof Bale !== "undefined" ? Bale.WebApp : "SDK not loaded");
+    try {
+        if (window.Bale && Bale.WebApp) {
+            Bale.WebApp.ready();
+            console.log("Bale Mini App is ready");
+        } else {
+            console.log("Bale SDK not available");
+        }
+    } catch (error) {
+        console.error("Mini App error:", error);
+    }
 });
 </script>
 </body>
