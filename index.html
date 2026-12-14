@@ -8,118 +8,155 @@
 <script src="https://tapi.bale.ai/miniapp.js?3"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101018;color:#fff;font-family:Tahoma,Arial,sans-serif}
-header{padding:22px 18px;background:linear-gradient(135deg,#252139,#11111b);border-bottom:1px solid #393044}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:bold;color:#f5c85b}
-.coins{background:#292638;padding:10px 14px;border-radius:20px;color:#f5d477}
-main{padding:18px;max-width:600px;margin:auto}
-.welcome{font-size:20px;font-weight:bold;margin:8px 0}
-.sub{color:#999;font-size:12px;margin-bottom:22px}
-.section-title{font-size:16px;margin:25px 0 14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#1d1c29;border:1px solid #343044;border-radius:14px;padding:14px 8px;text-align:center}
-.stat strong{display:block;color:#f4cb66;font-size:21px;margin-bottom:7px}
-.stat span{font-size:11px;color:#aaa}
-.card{background:linear-gradient(145deg,#493b20,#191822 75%);border:1px solid #a8873e;border-radius:17px;padding:18px;display:flex;align-items:center;justify-content:space-between}
-.card small{color:#e6c46c}
-.card h2{margin:9px 0;font-size:20px}
-.rating{font-size:36px;font-weight:bold;color:#f5d477}
-.position{color:#c8bda2;font-size:12px}
-.team{background:#192b25;border:1px solid #315b43;border-radius:18px;padding:18px}
-.pitch{height:220px;border:1px solid #47795a;border-radius:12px;background:repeating-linear-gradient(0deg,#193a2b 0px,#193a2b 54px,#1c412f 54px,#1c412f 108px);display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:12px}
-.line{display:flex;justify-content:space-around;width:100%}
-.player{background:#222b26;border:1px solid #d5b75e;border-radius:9px;padding:7px 10px;text-align:center;font-size:11px;min-width:65px}
-.player b{display:block;color:#f2d174;font-size:14px;margin-bottom:4px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#191823;border-top:1px solid #343044;display:flex;justify-content:space-around;padding:13px 4px calc(13px + env(safe-area-inset-bottom))}
-nav button{background:none;border:0;color:#aaa;font-size:11px;font-family:inherit}
-nav button.active{color:#f5d477}
-footer{height:75px}
+body{margin:0;background:#101018;color:#fff;font-family:Tahoma,Arial,sans-serif;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+h2{font-size:21px;margin:0}
+.coins{background:#242331;padding:10px 14px;border-radius:12px;color:#ffd45b}
+.card{background:#1b1a27;border:1px solid #302e40;border-radius:16px;padding:17px;margin-bottom:15px}
+.muted{color:#aaa;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#242331;border-radius:12px;padding:14px}
+.value{font-size:23px;font-weight:bold;margin-top:9px}
+#status{font-size:12px;color:#ffc85c;margin:12px 0;line-height:1.8}
+.player{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #343242}
+.player:last-child{border:0}
+nav{display:flex;justify-content:space-around;background:#242331;border-radius:15px;padding:15px 5px;margin-top:20px;font-size:12px}
+nav span{cursor:pointer}
 </style>
 </head>
 <body>
+
 <header>
- <div class="top">
-  <div class="logo">⚽ FOOTBALL MANAGER</div>
-  <div class="coins">🪙 <span id="coins">---</span></div>
- </div>
+<h2 id="clubName">باشگاه من</h2>
+<div class="coins">🪙 <span id="coins">---</span></div>
 </header>
-<main>
- <div class="welcome">خوش اومدی مدیر! 👑</div>
- <div class="sub">مدیریت باشگاه و ساختن یک تیم افسانه‌ای</div>
 
- <div class="stats">
-  <div class="stat"><strong>---</strong><span>قدرت تیم</span></div>
-  <div class="stat"><strong>---</strong><span>رتبه لیگ</span></div>
-  <div class="stat"><strong>---</strong><span>تعداد بازیکن</span></div>
- </div>
+<div id="status">در حال اتصال به سرور...</div>
 
- <div class="section-title">👑 بازیکن ویژه باشگاه</div>
- <div class="card">
-  <div>
-   <small>LEGENDARY PLAYER</small>
-   <h2>ZINEDINE ZIDANE</h2>
-   <div class="position">هافبک هجومی | CAM</div>
-  </div>
-  <div class="rating">99</div>
- </div>
+<div class="stats">
+<div class="stat">
+<div class="muted">قدرت تیم</div>
+<div class="value" id="teamPower">---</div>
+</div>
+<div class="stat">
+<div class="muted">تعداد بازیکنان</div>
+<div class="value" id="playerCount">---</div>
+</div>
+</div>
 
- <div class="section-title">🏟️ ترکیب تیم</div>
- <div class="team">
-  <div class="pitch">
-   <div class="line"><div class="player"><b>ST</b>مهاجم</div><div class="player"><b>ST</b>مهاجم</div></div>
-   <div class="line"><div class="player"><b>CAM</b>هافبک</div></div>
-   <div class="line"><div class="player"><b>CM</b>هافبک</div><div class="player"><b>CM</b>هافبک</div><div class="player"><b>CM</b>هافبک</div></div>
-   <div class="line"><div class="player"><b>CB</b>مدافع</div><div class="player"><b>CB</b>مدافع</div><div class="player"><b>CB</b>مدافع</div></div>
-   <div class="line"><div class="player"><b>GK</b>دروازه‌بان</div></div>
-  </div>
- </div>
- <footer></footer>
-</main>
+<div class="card" style="margin-top:15px">
+<h3>⚽ اطلاعات تیم</h3>
+<p>ترکیب تیم: <b id="formation">---</b></p>
+</div>
+
+<div class="card">
+<h3>👥 بازیکنان تیم</h3>
+<div id="playersList" class="muted">در انتظار دریافت اطلاعات...</div>
+</div>
+
 <nav>
- <button class="active">🏠<br>خانه</button>
- <button>👥<br>تیم من</button>
- <button>🎰<br>گردونه</button>
- <button>🏆<br>لیگ</button>
- <button>⚙️<br>تنظیمات</button>
+<span onclick="showMessage('صفحه اصلی')">🏠 خانه</span>
+<span onclick="showMessage('تیم')">👥 تیم</span>
+<span onclick="showMessage('فروشگاه')">🛒 فروشگاه</span>
+<span onclick="showMessage('لیگ')">🏆 لیگ</span>
+<span onclick="showMessage('تنظیمات')">⚙️ تنظیمات</span>
 </nav>
+
 <script>
-window.addEventListener("load", function () {
-    try {
-        if (window.Bale && Bale.WebApp) {
-            Bale.WebApp.ready();
+const API_URL = "https://215f3468a2ba63ee-148-153-139-157.serveousercontent.com/api/me";
 
-            const initData = Bale.WebApp.initData || "";
-const status = document.createElement("div");
-status.style.cssText = `
-    position:fixed;
-    top:10px;
-    left:10px;
-    right:10px;
-    z-index:99999;
-    background:#222;
-    color:white;
-    padding:15px;
-    border-radius:10px;
-    font-size:16px;
-    text-align:center;
-`;
+function showMessage(name){
+    document.getElementById("status").textContent =
+        "بخش «" + name + "» در مراحل بعدی فعال می‌شود.";
+}
 
-status.textContent = initData
-    ? "BALE SDK: READY | INIT DATA: AVAILABLE"
-    : "BALE SDK: READY | INIT DATA: EMPTY";
+async function loadClub(){
+    const status = document.getElementById("status");
 
-document.body.appendChild(status);
-        } else {
-            console.log("Bale SDK not available");
-        }
-    } catch (error) {
-        console.error("Mini App error:", error);
+    if(!window.Bale || !Bale.WebApp){
+        status.textContent = "این برنامه را از داخل پیام‌رسان بله باز کن.";
+        return;
     }
-});
+
+    Bale.WebApp.ready();
+
+    const initData = Bale.WebApp.initData || "";
+
+    if(!initData){
+        status.textContent = "اطلاعات ورود بله دریافت نشد. برنامه را از داخل بله باز کن.";
+        return;
+    }
+
+    try{
+        const response = await fetch(API_URL,{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({initData:initData})
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+            if(response.status===401){
+                status.textContent="احراز هویت نامعتبر است. برنامه را دوباره باز کن.";
+            }else if(response.status===404){
+                status.textContent="برای این حساب هنوز باشگاهی پیدا نشد.";
+            }else{
+                status.textContent=data.error || "خطا در دریافت اطلاعات.";
+            }
+            return;
+        }
+
+        document.getElementById("clubName").textContent=data.club_name || "باشگاه من";
+        document.getElementById("coins").textContent=data.coins ?? 0;
+        document.getElementById("formation").textContent=data.formation || "4-3-3";
+
+        const players=Array.isArray(data.players)?data.players:[];
+        document.getElementById("playerCount").textContent=players.length;
+
+        const ratings=players
+            .map(p=>Number(p.rating))
+            .filter(n=>Number.isFinite(n));
+
+        const average=ratings.length
+            ? Math.round(ratings.reduce((a,b)=>a+b,0)/ratings.length)
+            : "---";
+
+        document.getElementById("teamPower").textContent=average;
+
+        const list=document.getElementById("playersList");
+        list.textContent="";
+
+        if(players.length===0){
+            list.textContent="هنوز بازیکنی در تیم ثبت نشده است.";
+        }else{
+            players.forEach(player=>{
+                const row=document.createElement("div");
+                row.className="player";
+
+                const info=document.createElement("span");
+                info.textContent=(player.player_name || "بازیکن")+
+                    " | "+(player.position || "نامشخص");
+
+                const rating=document.createElement("b");
+                rating.textContent=player.rating ?? "---";
+
+                row.append(info,rating);
+                list.appendChild(row);
+            });
+        }
+
+        status.textContent="اطلاعات باشگاه با موفقیت دریافت شد.";
+
+    }catch(error){
+        status.textContent="اتصال به سرور برقرار نشد. تونل و اینترنت را بررسی کن.";
+    }
+}
+
+window.addEventListener("load",loadClub);
 </script>
 </body>
 </html>
 
-
+0
 
