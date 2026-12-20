@@ -4,160 +4,364 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101018">
-<title>Football Manager</title>
+<title>Kickoff | Football Manager</title>
 <script src="https://tapi.bale.ai/miniapp.js?3"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101018;color:#fff;font-family:Tahoma,Arial,sans-serif;padding:18px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-h2{font-size:21px;margin:0}
-.coins{background:#242331;padding:10px 14px;border-radius:12px;color:#ffd45b}
-.card{background:#1b1a27;border:1px solid #302e40;border-radius:16px;padding:17px;margin-bottom:15px}
-.muted{color:#aaa;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#242331;border-radius:12px;padding:14px}
-.value{font-size:23px;font-weight:bold;margin-top:9px}
-#status{font-size:12px;color:#ffc85c;margin:12px 0;line-height:1.8}
-.player{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #343242}
-.player:last-child{border:0}
-nav{display:flex;justify-content:space-around;background:#242331;border-radius:15px;padding:15px 5px;margin-top:20px;font-size:12px}
-nav span{cursor:pointer}
+:root{--bg:#101018;--card:#1b1a27;--soft:#242331;--border:#343242;--text:#fff;--muted:#aaa;--gold:#ffd45b;--green:#42d392}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;padding:16px 14px 90px}
+body.light{--bg:#f1f2f7;--card:#fff;--soft:#e7e8ef;--border:#d6d7e0;--text:#191925;--muted:#666}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
+h2{font-size:20px;margin:0}h3{font-size:16px;margin:0 0 14px}
+button{font-family:inherit;border:0;border-radius:11px;padding:11px 13px;background:#6555d9;color:#fff;font-size:13px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:var(--soft);color:var(--text);border:1px solid var(--border)}
+button.gold{background:#a77b18;color:#fff}
+button.green{background:#16885e}
+button.danger{background:#9e3b4b}
+.coins{background:var(--soft);padding:10px 12px;border-radius:12px;color:var(--gold);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:13px}
+.muted{color:var(--muted);font-size:12px;line-height:1.9}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:13px}
+.stat{background:var(--soft);border-radius:12px;padding:13px}
+.value{font-size:23px;font-weight:bold;margin-top:8px}
+#status{font-size:12px;color:var(--gold);margin:10px 0 15px;line-height:1.9;min-height:20px}
+.player,.item,.match{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.player:last-child,.item:last-child,.match:last-child{border:0}
+.player-info{min-width:0;flex:1}
+.player-info b,.item b{display:block;font-size:13px;margin-bottom:5px}
+.tag{font-size:11px;color:var(--gold);background:var(--soft);padding:5px 8px;border-radius:8px;white-space:nowrap}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:3px;background:var(--card);border-top:1px solid var(--border);padding:10px 3px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:var(--muted);padding:8px 5px;font-size:11px;flex:1}
+nav button.active{background:var(--soft);color:var(--gold)}
+.page{display:none}.page.active{display:block}
+table{width:100%;border-collapse:collapse;font-size:11px;text-align:center}
+th,td{padding:10px 4px;border-bottom:1px solid var(--border);white-space:nowrap}
+th{color:var(--gold);font-weight:bold}
+tr.mine{background:var(--soft)}
+input,select{width:100%;background:var(--soft);color:var(--text);border:1px solid var(--border);padding:12px;border-radius:10px;font-family:inherit;margin:7px 0}
+.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.badge{font-size:10px;padding:5px 7px;border-radius:7px;background:var(--soft);color:var(--gold)}
+.small{font-size:11px;color:var(--muted)}
 </style>
 </head>
 <body>
-
 <header>
-<h2 id="clubName">باشگاه من</h2>
-<div class="coins" onclick="showMessage('کیف پول')" style="cursor:pointer">🪙 <span id="coins">---</span></div>
+<h2 id="clubName">⚽ باشگاه من</h2>
+<div class="coins" onclick="navigate('home')">🪙 <span id="coins">---</span></div>
 </header>
-
 <div id="status">در حال اتصال به سرور...</div>
 
+<main>
+<section id="page-home" class="page active">
 <div class="stats">
-<div class="stat">
-<div class="muted">قدرت تیم</div>
-<div class="value" id="teamPower">---</div>
+<div class="stat"><div class="muted">قدرت تیم</div><div class="value" id="teamPower">---</div></div>
+<div class="stat"><div class="muted">تعداد بازیکنان</div><div class="value" id="playerCount">---</div></div>
 </div>
-<div class="stat">
-<div class="muted">تعداد بازیکنان</div>
-<div class="value" id="playerCount">---</div>
-</div>
-</div>
-
-<div class="card" style="margin-top:15px">
-<h3>⚽ اطلاعات تیم</h3>
-<p>ترکیب تیم: <b id="formation">---</b></p>
-</div>
-
 <div class="card">
-<h3>👥 بازیکنان تیم</h3>
-<div id="playersList" class="muted">در انتظار دریافت اطلاعات...</div>
+<h3>🏟️ اطلاعات باشگاه</h3>
+<p>ترکیب اصلی: <b id="homeFormation">---</b></p>
+<p class="muted">مدیریت باشگاه و بازیکنان از بخش‌های پایین صفحه انجام می‌شود.</p>
+<div class="actions">
+<button onclick="navigate('team')">👥 مدیریت تیم</button>
+<button class="gold" onclick="navigate('shop')">🛒 فروشگاه</button>
 </div>
+</div>
+<div class="card">
+<h3>📌 دسترسی سریع</h3>
+<div class="actions">
+<button class="secondary" onclick="navigate('training')">🏋️ تمرین بازیکنان</button>
+<button class="secondary" onclick="navigate('league')">🏆 جدول لیگ</button>
+</div>
+</div>
+</section>
+
+<section id="page-team" class="page">
+<div class="card">
+<div class="section-title"><h3>👥 ترکیب تیم</h3><span class="badge" id="teamFormation">---</span></div>
+<div id="lineupList" class="muted">در حال دریافت اطلاعات...</div>
+</div>
+<div class="card">
+<h3>⚽ فهرست بازیکنان</h3>
+<div id="teamPlayers" class="muted">در حال دریافت...</div>
+</div>
+</section>
+
+<section id="page-shop" class="page">
+<div class="card">
+<div class="section-title"><h3>🛒 فروشگاه بازیکنان</h3><span class="badge">بازیکنان ویژه</span></div>
+<p class="muted">بازیکن موردنظر را انتخاب کن. خرید با سکه‌های کیف پول انجام می‌شود.</p>
+<div id="shopList" class="muted">در حال دریافت فروشگاه...</div>
+</div>
+</section>
+
+<section id="page-training" class="page">
+<div class="card">
+<div class="section-title"><h3>🏋️ مرکز تمرین</h3><span class="badge">هزینه هر تمرین: ۵۰ سکه</span></div>
+<p class="muted">بازیکن و نوع تمرین را انتخاب کن. مدت تمرین به نوع آن بستگی دارد.</p>
+<label class="muted" for="trainingPlayer">انتخاب بازیکن</label>
+<select id="trainingPlayer"><option value="">در حال دریافت بازیکنان...</option></select>
+<label class="muted" for="trainingType">نوع تمرین</label>
+<select id="trainingType"><option value="">در حال دریافت...</option></select>
+<div id="trainingInfo" class="muted"></div>
+<button class="green" style="width:100%;margin-top:10px" id="startTrainingBtn" onclick="startTraining()">شروع تمرین با ۵۰ سکه</button>
+</div>
+<div class="card">
+<h3>⏳ تمرین‌های فعال</h3>
+<div id="activeTrainings" class="muted">در حال دریافت...</div>
+</div>
+<div class="card">
+<h3>📜 تاریخچه تمرین‌ها</h3>
+<div id="trainingHistory" class="muted">در حال دریافت...</div>
+</div>
+</section>
+
+<section id="page-league" class="page">
+<div class="card">
+<div class="section-title"><h3>🏆 لیگ فوتبال</h3><span class="badge" id="seasonLabel">---</span></div>
+<div id="leagueInfo" class="muted">در حال دریافت اطلاعات لیگ...</div>
+</div>
+<div class="card">
+<h3>🥇 جدول رده‌بندی</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>رتبه</th><th>باشگاه</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody id="standingsBody"></tbody></table></div>
+</div>
+<div class="card">
+<h3>📅 برنامه مسابقات</h3>
+<div id="leagueMatches" class="muted">در حال دریافت...</div>
+</div>
+</section>
+
+<section id="page-settings" class="page">
+<div class="card">
+<h3>⚙️ تنظیمات</h3>
+<p class="muted">تنظیمات نمایشی برنامه روی همین دستگاه ذخیره می‌شود.</p>
+<div class="player"><span>حالت روشن</span><button class="secondary" onclick="setTheme('light')">فعال‌سازی</button></div>
+<div class="player"><span>حالت تاریک</span><button class="secondary" onclick="setTheme('dark')">فعال‌سازی</button></div>
+<div class="player"><span>بارگذاری دوباره اطلاعات</span><button onclick="refreshCurrent()">به‌روزرسانی</button></div>
+</div>
+<div class="card">
+<h3>ℹ️ درباره برنامه</h3>
+<p class="muted">Kickoff Football Manager<br>نسخه Miniapp</p>
+</div>
+</section>
+</main>
 
 <nav>
-<span onclick="window.scrollTo(0,0);loadClub()">🏠 خانه</span>
-<span onclick="showMessage('تیم')">👥 تیم</span>
-<span onclick="showMessage('فروشگاه')">🛒 فروشگاه</span>
-<span onclick="showMessage('لیگ')">🏆 لیگ</span>
-<span onclick="showMessage('تنظیمات')">⚙️ تنظیمات</span>
+<button id="nav-home" class="active" onclick="navigate('home')">🏠<br>خانه</button>
+<button id="nav-team" onclick="navigate('team')">👥<br>تیم</button>
+<button id="nav-shop" onclick="navigate('shop')">🛒<br>فروشگاه</button>
+<button id="nav-training" onclick="navigate('training')">🏋️<br>تمرین</button>
+<button id="nav-league" onclick="navigate('league')">🏆<br>لیگ</button>
+<button id="nav-settings" onclick="navigate('settings')">⚙️<br>تنظیمات</button>
 </nav>
 
 <script>
-const API_URL = "https://109.70.78.244/api/me";
+const API_BASE="https://109.70.78.244";
+let initData="";
+let currentPage="home";
+let cache={};
 
-function showMessage(name){
-    document.getElementById("status").textContent =
-        "بخش «" + name + "» در مراحل بعدی فعال می‌شود.";
+function setStatus(message,error=false){
+ const el=document.getElementById("status");
+ el.textContent=message;
+ el.style.color=error?"#ff7777":"var(--gold)";
 }
-
-async function loadClub(){
-    const status = document.getElementById("status");
-
-    if(!window.Bale || !Bale.WebApp){
-        status.textContent = "این برنامه را از داخل پیام‌رسان بله باز کن.";
-        return;
-    }
-
-    Bale.WebApp.ready();
-
-    const initData = Bale.WebApp.initData || "";
-
-    if(!initData){
-        status.textContent = "اطلاعات ورود بله دریافت نشد. برنامه را از داخل بله باز کن.";
-        return;
-    }
-
-    try{
-        const response = await fetch(API_URL,{
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({initData:initData})
-        });
-
-        const data = await response.json();
-
-        if(!response.ok){
-            if(response.status===401){
-                status.textContent="احراز هویت نامعتبر است. برنامه را دوباره باز کن.";
-            }else if(response.status===404){
-                status.textContent="برای این حساب هنوز باشگاهی پیدا نشد.";
-            }else{
-                status.textContent=data.error || "خطا در دریافت اطلاعات.";
-            }
-            return;
-        }
-
-        document.getElementById("clubName").textContent=data.club_name || "باشگاه من";
-        document.getElementById("coins").textContent=data.coins ?? 0;
-        document.getElementById("formation").textContent=data.formation || "4-3-3";
-
-        const players=Array.isArray(data.players)?data.players:[];
-        document.getElementById("playerCount").textContent=players.length;
-
-        const ratings=players
-            .map(p=>Number(p.rating))
-            .filter(n=>Number.isFinite(n));
-
-        const average=ratings.length
-            ? Math.round(ratings.reduce((a,b)=>a+b,0)/ratings.length)
-            : "---";
-
-        document.getElementById("teamPower").textContent=average;
-
-        const list=document.getElementById("playersList");
-        list.textContent="";
-
-        if(players.length===0){
-            list.textContent="هنوز بازیکنی در تیم ثبت نشده است.";
-        }else{
-            players.forEach(player=>{
-                const row=document.createElement("div");
-                row.className="player";
-
-                const info=document.createElement("span");
-                info.textContent=(player.player_name || "بازیکن")+
-                    " | "+(player.position || "نامشخص");
-
-                const rating=document.createElement("b");
-                rating.textContent=player.rating ?? "---";
-
-                row.append(info,rating);
-                list.appendChild(row);
-            });
-        }
-
-        status.textContent="اطلاعات باشگاه با موفقیت دریافت شد.";
-
-    }catch(error){
-        console.error("LOAD CLUB ERROR:", error);
-        status.textContent="خطای واقعی: " + (error?.message || String(error));
-    }
+async function api(path,payload={}){
+ if(!initData) throw new Error("اطلاعات ورود بله موجود نیست.");
+ const response=await fetch(API_BASE+path,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({...payload,initData})
+ });
+ const data=await response.json().catch(()=>({error:"پاسخ سرور قابل خواندن نیست."}));
+ if(!response.ok) throw new Error(data.error||"خطای ارتباط با سرور");
+ return data;
 }
-
-window.addEventListener("load",loadClub);
+function el(tag,cls,text){
+ const node=document.createElement(tag);
+ if(cls) node.className=cls;
+ if(text!==undefined) node.textContent=text;
+ return node;
+}
+function money(value){return Number(value||0).toLocaleString("fa-IR")}
+function navigate(page){
+ currentPage=page;
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ document.getElementById("page-"+page).classList.add("active");
+ document.getElementById("nav-"+page).classList.add("active");
+ window.scrollTo(0,0);
+ if(page==="home")loadHome();
+ if(page==="team")loadTeam();
+ if(page==="shop")loadShop();
+ if(page==="training")loadTraining();
+ if(page==="league")loadLeague();
+}
+function updateHeader(data){
+ if(data.club_name)document.getElementById("clubName").textContent=data.club_name;
+ if(data.coins!==undefined)document.getElementById("coins").textContent=money(data.coins);
+}
+async function loadHome(){
+ try{
+  const data=await api("/api/me");
+  cache.home=data;updateHeader(data);
+  const players=data.players||[];
+  const ratings=players.map(p=>Number(p.rating)).filter(Number.isFinite);
+  document.getElementById("playerCount").textContent=money(players.length);
+  document.getElementById("teamPower").textContent=ratings.length?Math.round(ratings.reduce((a,b)=>a+b,0)/ratings.length):"---";
+  document.getElementById("homeFormation").textContent=data.formation||"4-3-3";
+  setStatus("اطلاعات باشگاه با موفقیت دریافت شد.");
+ }catch(e){setStatus(e.message,true)}
+}
+async function loadTeam(){
+ try{
+  const data=await api("/api/team");cache.team=data;updateHeader(data);
+  document.getElementById("teamFormation").textContent=data.formation||"4-3-3";
+  const lineup=document.getElementById("lineupList");lineup.textContent="";
+  if(!data.lineup?.length)lineup.append(el("div","empty","ترکیب چیدمان‌شده‌ای پیدا نشد."));
+  else data.lineup.forEach(slot=>{
+   const row=el("div","player");
+   const info=el("div","player-info");
+   info.append(el("b","",slot.slot_label||slot.slot_key),el("span","small",slot.player_id?"شناسه بازیکن: "+slot.player_id:"خالی"));
+   row.append(info,el("span","tag",slot.slot_key||""));
+   lineup.append(row);
+  });
+  const list=document.getElementById("teamPlayers");list.textContent="";
+  if(!data.players?.length)list.append(el("div","empty","بازیکنی ثبت نشده است."));
+  else data.players.forEach(p=>{
+   const row=el("div","player"),info=el("div","player-info");
+   info.append(el("b","",p.player_name),el("span","small",(p.position||"نامشخص")+" · "+(p.status||"")));
+   row.append(info,el("span","tag","قدرت "+money(p.rating)));
+   list.append(row);
+  });
+  setStatus("اطلاعات تیم به‌روز شد.");
+ }catch(e){setStatus(e.message,true)}
+}
+async function loadShop(){
+ const list=document.getElementById("shopList");list.textContent="در حال دریافت فروشگاه...";
+ try{
+  const data=await api("/api/shop");cache.shop=data;updateHeader(data);list.textContent="";
+  (data.items||[]).forEach(item=>{
+   const row=el("div","item"),info=el("div","player-info");
+   info.append(el("b","",item.fa||item.name),el("span","small",(item.position||"")+" · قدرت "+money(item.rating)+" · سن "+money(item.age)));
+   const side=el("div","");
+   side.append(el("div","tag",money(item.price)+" سکه"));
+   const btn=el("button",item.owned?"secondary":"gold",item.owned?"خریداری‌شده":"خرید");
+   btn.disabled=!!item.owned;
+   btn.onclick=()=>buyPlayer(item.key,btn);
+   side.append(btn);row.append(info,side);list.append(row);
+  });
+  setStatus("فروشگاه آماده است.");
+ }catch(e){list.textContent="";setStatus(e.message,true)}
+}
+async function buyPlayer(key,button){
+ if(!confirm("خرید این بازیکن انجام شود؟"))return;
+ button.disabled=true;button.textContent="در حال خرید...";
+ try{
+  const data=await api("/api/shop/buy",{key});
+  setStatus(data.message||"خرید موفق بود.");
+  await loadShop();
+ }catch(e){button.disabled=false;button.textContent="خرید";setStatus(e.message,true)}
+}
+async function loadTraining(){
+ try{
+  const data=await api("/api/training");cache.training=data;updateHeader(data);
+  const playerSelect=document.getElementById("trainingPlayer");
+  playerSelect.textContent="";
+  playerSelect.append(new Option("انتخاب بازیکن",""));
+  (data.players||[]).forEach(p=>playerSelect.append(new Option(p.player_name+" | قدرت "+p.rating,p.id)));
+  const typeSelect=document.getElementById("trainingType");typeSelect.textContent="";
+  typeSelect.append(new Option("انتخاب نوع تمرین",""));
+  (data.training_types||[]).forEach(t=>typeSelect.append(new Option(t.name+" | "+t.hours+" ساعت",t.name)));
+  document.getElementById("trainingInfo").textContent="موجودی: "+money(data.coins)+" سکه · هزینه تمرین: ۵۰ سکه";
+  const active=document.getElementById("activeTrainings");active.textContent="";
+  if(!data.active?.length)active.append(el("div","empty","تمرین فعالی وجود ندارد."));
+  else data.active.forEach(t=>{
+   const row=el("div","player"),info=el("div","player-info");
+   info.append(el("b","",t.player_name),el("span","small",t.training_type));
+   row.append(info,el("span","tag","پایان: "+new Date(t.ends_at).toLocaleString("fa-IR")));
+   active.append(row);
+  });
+  const history=document.getElementById("trainingHistory");history.textContent="";
+  if(!data.history?.length)history.append(el("div","empty","هنوز تمرینی ثبت نشده است."));
+  else data.history.forEach(h=>{
+   const row=el("div","player"),info=el("div","player-info");
+   info.append(el("b","",h.player_name),el("span","small",h.training_type));
+   row.append(info,el("span","tag","+"+money(h.gain)));
+   history.append(row);
+  });
+  setStatus(data.completed_now?"تمرین‌های به پایان رسیده ثبت شدند.":"اطلاعات تمرین به‌روز شد.");
+ }catch(e){setStatus(e.message,true)}
+}
+async function startTraining(){
+ const player_id=Number(document.getElementById("trainingPlayer").value);
+ const training_type=document.getElementById("trainingType").value;
+ if(!player_id||!training_type){setStatus("بازیکن و نوع تمرین را انتخاب کن.",true);return}
+ const btn=document.getElementById("startTrainingBtn");btn.disabled=true;
+ try{
+  const data=await api("/api/training/start",{player_id,training_type});
+  setStatus(data.message+" · هزینه: ۵۰ سکه");
+  await loadTraining();
+ }catch(e){setStatus(e.message,true)}
+ finally{btn.disabled=false}
+}
+async function loadLeague(){
+ try{
+  const data=await api("/api/league");cache.league=data;updateHeader(data);
+  document.getElementById("seasonLabel").textContent=data.started?"فصل "+money(data.season):"لیگ شروع نشده";
+  document.getElementById("leagueInfo").textContent=data.started
+   ?"فصل "+money(data.season)+" · شروع فصل: "+(data.start_date||"نامشخص")+" · باشگاه شما: "+data.club_name
+   :"هنوز فصلی برای لیگ ثبت نشده است.";
+  const body=document.getElementById("standingsBody");body.textContent="";
+  (data.standings||[]).forEach(t=>{
+   const tr=el("tr",t.club===data.club_name?"mine":"");
+   [t.rank,t.club,t.played,t.won,t.drawn,t.lost,t.goal_difference,t.points].forEach(v=>tr.append(el("td","",String(v??0))));
+   body.append(tr);
+  });
+  const matches=document.getElementById("leagueMatches");matches.textContent="";
+  if(!data.matches?.length)matches.append(el("div","empty","هنوز مسابقه‌ای در برنامه لیگ ثبت نشده است."));
+  else{
+   const upcoming=data.matches.filter(m=>!m.played).slice(0,20);
+   const played=data.matches.filter(m=>m.played).slice(-10).reverse();
+   const selected=[...played,...upcoming];
+   selected.sort((a,b)=>a.matchday-b.matchday);
+   selected.forEach(m=>{
+    const row=el("div","match"),info=el("div","player-info");
+    info.append(el("b","",m.home_club+"  -  "+m.away_club),el("span","small","هفته "+money(m.matchday)+" · "+(m.match_date||"")));
+    row.append(info,el("span","tag",m.played?money(m.home_goals)+" : "+money(m.away_goals):"برگزار نشده"));
+    matches.append(row);
+   });
+  }
+  setStatus("اطلاعات لیگ دریافت شد.");
+ }catch(e){setStatus(e.message,true)}
+}
+function setTheme(theme){
+ document.body.classList.toggle("light",theme==="light");
+ try{localStorage.setItem("kickoff-theme",theme)}catch(e){}
+ setStatus(theme==="light"?"حالت روشن فعال شد.":"حالت تاریک فعال شد.");
+}
+function refreshCurrent(){
+ if(currentPage==="home")loadHome();
+ else if(currentPage==="team")loadTeam();
+ else if(currentPage==="shop")loadShop();
+ else if(currentPage==="training")loadTraining();
+ else if(currentPage==="league")loadLeague();
+}
+async function startApp(){
+ if(!window.Bale||!Bale.WebApp){setStatus("این برنامه را از داخل پیام‌رسان بله باز کن.",true);return}
+ Bale.WebApp.ready();
+ initData=Bale.WebApp.initData||"";
+ if(!initData){setStatus("اطلاعات ورود بله دریافت نشد. برنامه را از داخل بله باز کن.",true);return}
+ try{
+  const theme=localStorage.getItem("kickoff-theme");
+  if(theme==="light")document.body.classList.add("light");
+ }catch(e){}
+ await loadHome();
+}
+window.addEventListener("load",startApp);
 </script>
 </body>
 </html>
-
-0
-
