@@ -149,7 +149,8 @@ async function loadClub(){
         status.textContent="اطلاعات باشگاه با موفقیت دریافت شد.";
 
     }catch(error){
-        status.textContent="اتصال به سرور برقرار نشد. تونل و اینترنت را بررسی کن.";
+        console.error("LOAD CLUB ERROR:", error);
+        status.textContent="خطای واقعی: " + (error?.message || String(error));
     }
 }
 
