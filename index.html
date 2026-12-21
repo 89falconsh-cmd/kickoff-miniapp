@@ -8,55 +8,82 @@
 <script src="https://tapi.bale.ai/miniapp.js?3"></script>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#101018;--card:#1b1a27;--soft:#242331;--border:#343242;--text:#fff;--muted:#aaa;--gold:#ffd45b;--green:#42d392}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;padding:16px 14px 90px}
-body.light{--bg:#f1f2f7;--card:#fff;--soft:#e7e8ef;--border:#d6d7e0;--text:#191925;--muted:#666}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
-h2{font-size:20px;margin:0}h3{font-size:16px;margin:0 0 14px}
-button{font-family:inherit;border:0;border-radius:11px;padding:11px 13px;background:#6555d9;color:#fff;font-size:13px;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
+:root{--bg:#090b12;--card:#141824;--soft:#1d2432;--border:#30394a;--text:#f7f8fc;--muted:#9ba6b8;--gold:#f3c65e;--red:#e43d50;--green:#32c98a;--blue:#61c9f4}
+body{margin:0;padding:16px 14px 100px;background:radial-gradient(ellipse at 50% -15%,#38202b 0%,#111522 42%,#090b12 78%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(115deg,transparent 0 42px,#ffffff 43px,transparent 44px 88px);z-index:-1}
+body.light{--bg:#eef1f7;--card:#fff;--soft:#e7ebf2;--border:#d7deea;--text:#171d29;--muted:#667085;background:#eef1f7}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 14px}
+h2{font-size:17px;margin:0;font-weight:900;letter-spacing:-.4px}
+h3{font-size:15px;margin:0 0 13px;font-weight:900}
+.wallet{display:flex;gap:6px;align-items:center}
+.coins,.crystals{padding:9px 10px;border-radius:12px;background:#202635;border:1px solid #3b3c43;white-space:nowrap;font-size:11px;font-weight:bold}
+.coins{color:var(--gold)}.crystals{color:var(--blue)}
+#status{font-size:11px;color:var(--gold);margin:8px 2px 14px;min-height:18px}
+.card{background:linear-gradient(145deg,rgba(28,35,49,.97),rgba(17,22,33,.98));border:1px solid var(--border);border-radius:19px;padding:16px;margin-bottom:13px;box-shadow:0 9px 25px #0003}
+body.light .card{background:var(--card);box-shadow:0 5px 18px #17203312}
+button{font-family:inherit;border:0;border-radius:12px;padding:12px 13px;background:linear-gradient(135deg,#d83b4e,#9d263c);color:white;font-size:12px;font-weight:bold;cursor:pointer;transition:.15s}
+button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:not-allowed}
 button.secondary{background:var(--soft);color:var(--text);border:1px solid var(--border)}
-button.gold{background:#a77b18;color:#fff}
-button.green{background:#16885e}
-button.danger{background:#9e3b4b}
-.coins{background:var(--soft);padding:10px 12px;border-radius:12px;color:var(--gold);white-space:nowrap}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:13px}
+button.gold{background:linear-gradient(135deg,#f3d17a,#b77c23);color:#211708}
+button.green{background:linear-gradient(135deg,#31c98b,#16835e)}
+button.danger{background:#812b3c}
 .muted{color:var(--muted);font-size:12px;line-height:1.9}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:13px}
-.stat{background:var(--soft);border-radius:12px;padding:13px}
-.value{font-size:23px;font-weight:bold;margin-top:8px}
-#status{font-size:12px;color:var(--gold);margin:10px 0 15px;line-height:1.9;min-height:20px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:13px}
+.stat{background:linear-gradient(145deg,#202a3a,#151b28);border:1px solid #30394a;border-radius:15px;padding:14px}
+.value{font-size:25px;font-weight:900;margin-top:7px;color:var(--gold)}
 .player,.item,.match{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
 .player:last-child,.item:last-child,.match:last-child{border:0}
-.player-info{min-width:0;flex:1}
-.player-info b,.item b{display:block;font-size:13px;margin-bottom:5px}
-.tag{font-size:11px;color:var(--gold);background:var(--soft);padding:5px 8px;border-radius:8px;white-space:nowrap}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.actions button{flex:1}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:3px;background:var(--card);border-top:1px solid var(--border);padding:10px 3px calc(10px + env(safe-area-inset-bottom));z-index:5}
-nav button{background:transparent;color:var(--muted);padding:8px 5px;font-size:11px;flex:1}
-nav button.active{background:var(--soft);color:var(--gold)}
+.player-info{min-width:0;flex:1}.player-info b,.item b{display:block;font-size:13px;margin-bottom:5px}
+.tag,.badge{font-size:10px;color:var(--gold);background:#3a3020;padding:6px 9px;border-radius:9px;white-space:nowrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.actions button{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;background:rgba(13,17,26,.97);border-top:1px solid #333b4b;padding:8px 4px calc(9px + env(safe-area-inset-bottom));z-index:10;backdrop-filter:blur(16px)}
+nav button{background:transparent;color:#8993a5;padding:8px 1px;font-size:9px;line-height:1.8;border-radius:10px;min-width:0}
+nav button.active{background:#38252e;color:#ffd36d;box-shadow:inset 0 0 0 1px #70404b}
 .page{display:none}.page.active{display:block}
-table{width:100%;border-collapse:collapse;font-size:11px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:10px;text-align:center}
 th,td{padding:10px 4px;border-bottom:1px solid var(--border);white-space:nowrap}
-th{color:var(--gold);font-weight:bold}
-tr.mine{background:var(--soft)}
-input,select{width:100%;background:var(--soft);color:var(--text);border:1px solid var(--border);padding:12px;border-radius:10px;font-family:inherit;margin:7px 0}
-.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+th{color:var(--gold)}tr.mine{background:var(--soft)}
+input,select{width:100%;background:var(--soft);color:var(--text);border:1px solid var(--border);padding:12px;border-radius:11px;font-family:inherit;margin:7px 0}
+.empty{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.badge{font-size:10px;padding:5px 7px;border-radius:7px;background:var(--soft);color:var(--gold)}
 .small{font-size:11px;color:var(--muted)}
+.hero{position:relative;overflow:hidden;border-radius:23px;padding:22px 18px;margin-bottom:13px;min-height:190px;background:radial-gradient(ellipse at 85% 40%,#8d263a 0%,#421d2b 30%,#171c29 72%);border:1px solid #75404a;box-shadow:0 12px 32px #0005}
+.hero:after{content:"⚽";position:absolute;right:8px;bottom:-24px;font-size:145px;opacity:.13;transform:rotate(-18deg)}
+.hero-kicker{font-size:10px;color:#f2c86d;letter-spacing:2px;font-weight:bold}
+.hero h1{font-size:25px;line-height:1.5;margin:12px 0 5px;font-weight:900;max-width:75%}
+.hero p{font-size:11px;color:#d4cbd0;margin:0;max-width:72%;line-height:1.9}
+.hero .hero-action{margin-top:16px;position:relative;z-index:1}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.quick{padding:14px;background:var(--soft);border:1px solid var(--border);border-radius:15px;text-align:right}
+.quick b{display:block;font-size:12px;margin:5px 0}
+.quick span{font-size:22px}
+.penalty-art{width:100%;display:block;border-radius:15px;border:1px solid var(--border);margin:10px 0 14px}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.choice-grid button{min-height:48px}
+.penalty-score{display:flex;align-items:center;justify-content:space-around;text-align:center;padding:18px;background:linear-gradient(120deg,#29202b,#182334);border-radius:16px;margin:12px 0}
+.penalty-score strong{font-size:30px;color:var(--gold)}
+.penalty-score span{font-size:11px;color:var(--muted)}
 </style>
 </head>
 <body>
 <header>
 <h2 id="clubName">⚽ باشگاه من</h2>
+<div class="wallet">
 <div class="coins" onclick="navigate('home')">🪙 <span id="coins">---</span></div>
+<div class="crystals" onclick="navigate('home')">💎 <span id="crystals">---</span></div>
+</div>
 </header>
 <div id="status">در حال اتصال به سرور...</div>
 
 <main>
 <section id="page-home" class="page active">
+<div class="hero">
+ <div class="hero-kicker">KICKOFF • FOOTBALL MANAGER</div>
+ <h1>فرمانده باشگاه خودت باش</h1>
+ <p>ترکیب بساز، ستاره جذب کن، تمرین بده و برای قهرمانی بجنگ.</p>
+ <button class="gold hero-action" onclick="navigate('team')">مدیریت باشگاه ←</button>
+</div>
+
 <div class="stats">
 <div class="stat"><div class="muted">قدرت تیم</div><div class="value" id="teamPower">---</div></div>
 <div class="stat"><div class="muted">تعداد بازیکنان</div><div class="value" id="playerCount">---</div></div>
@@ -134,6 +161,33 @@ input,select{width:100%;background:var(--soft);color:var(--text);border:1px soli
 </div>
 </section>
 
+
+<section id="page-penalty" class="page">
+ <div class="hero">
+  <div class="hero-kicker">KICKOFF • PENALTY ARENA</div>
+  <h1>دوئل از نقطه پنالتی</h1>
+  <p>مهاجم و دروازه‌بانت را انتخاب کن، حریف را به چالش بکش و برنده شو.</p>
+ </div>
+ <div class="card">
+  <div class="section-title"><h3>🥅 انتخاب بازیکنان</h3><span class="badge">انتخاب دائمی</span></div>
+  <div id="penaltySelection" class="muted">در حال دریافت اطلاعات...</div>
+ </div>
+ <div class="card">
+  <div class="section-title"><h3>⚔️ مسابقه پنالتی</h3><span class="badge">۱ در برابر ۱</span></div>
+  <div id="penaltyActive" class="muted">در حال بررسی مسابقه...</div>
+ </div>
+ <div class="card">
+  <h3>📨 درخواست‌های دریافتی</h3><div id="penaltyIncoming" class="muted">در حال دریافت...</div>
+ </div>
+ <div class="card">
+  <h3>🎯 دعوت به مسابقه</h3><div id="penaltyOpponents" class="muted">در حال دریافت حریف‌ها...</div>
+  <div id="penaltyOutgoing" class="muted"></div>
+ </div>
+ <div class="card">
+  <h3>📜 مسابقات اخیر</h3><div id="penaltyRecent" class="muted">در حال دریافت...</div>
+ </div>
+</section>
+
 <section id="page-settings" class="page">
 <div class="card">
 <h3>⚙️ تنظیمات</h3>
@@ -155,6 +209,7 @@ input,select{width:100%;background:var(--soft);color:var(--text);border:1px soli
 <button id="nav-shop" onclick="navigate('shop')">🛒<br>فروشگاه</button>
 <button id="nav-training" onclick="navigate('training')">🏋️<br>تمرین</button>
 <button id="nav-league" onclick="navigate('league')">🏆<br>لیگ</button>
+<button id="nav-penalty" onclick="navigate('penalty')">🥅<br>پنالتی</button>
 <button id="nav-settings" onclick="navigate('settings')">⚙️<br>تنظیمات</button>
 </nav>
 
@@ -199,10 +254,12 @@ function navigate(page){
  if(page==="shop")loadShop();
  if(page==="training")loadTraining();
  if(page==="league")loadLeague();
+ if(page==="penalty")loadPenalty();
 }
 function updateHeader(data){
  if(data.club_name)document.getElementById("clubName").textContent=data.club_name;
  if(data.coins!==undefined)document.getElementById("coins").textContent=money(data.coins);
+ if(data.crystals!==undefined)document.getElementById("crystals").textContent=money(data.crystals);
 }
 async function loadHome(){
  try{
@@ -349,6 +406,7 @@ function refreshCurrent(){
  else if(currentPage==="shop")loadShop();
  else if(currentPage==="training")loadTraining();
  else if(currentPage==="league")loadLeague();
+ else if(currentPage==="penalty")loadPenalty();
 }
 async function startApp(){
  if(!window.Bale||!Bale.WebApp){setStatus("این برنامه را از داخل پیام‌رسان بله باز کن.",true);return}
@@ -361,6 +419,114 @@ async function startApp(){
  }catch(e){}
  await loadHome();
 }
+
+let penaltyState=null, penaltyPoll=null;
+
+function penaltyButton(label,fn,cls=""){
+ const b=el("button",cls,label); b.onclick=fn; return b;
+}
+function penaltyRow(title,sub,button){
+ const r=el("div","player"),i=el("div","player-info");
+ i.append(el("b","",title),el("span","small",sub||""));
+ r.append(i); if(button)r.append(button); return r;
+}
+async function loadPenalty(){
+ try{
+  const d=await api("/api/penalty"); penaltyState=d; updateHeader(d);
+  renderPenalty(d);
+  if(penaltyPoll)clearInterval(penaltyPoll);
+  if(d.active_match) penaltyPoll=setInterval(async()=>{
+   if(currentPage!=="penalty"){clearInterval(penaltyPoll);return;}
+   try{const fresh=await api("/api/penalty");penaltyState=fresh;renderPenalty(fresh);updateHeader(fresh);}
+   catch(e){}
+  },3000);
+  setStatus("وضعیت پنالتی به‌روز شد.");
+ }catch(e){setStatus(e.message,true);}
+}
+function renderPenalty(d){
+ const sel=document.getElementById("penaltySelection");sel.textContent="";
+ const s=d.selection||{};
+ if(!s.striker){
+  sel.append(el("p","muted","ابتدا مهاجم تیمت را انتخاب کن. این انتخاب قابل تغییر نیست."));
+  const img=el("img","penalty-art");img.src="assets/penalty_strikers.webp";img.alt="انتخاب مهاجم";sel.append(img);
+  const grid=el("div","choice-grid");
+  (d.strikers||[]).forEach(x=>grid.append(penaltyButton(x.name+" · "+x.rating,()=>selectPenalty("striker",x.key),"gold")));
+  sel.append(grid);
+ }else if(!s.goalkeeper){
+  sel.append(el("p","muted","مهاجم انتخاب شد: "+(d.strikers||[]).find(x=>x.key===s.striker)?.name+". حالا دروازه‌بان را انتخاب کن."));
+  const img=el("img","penalty-art");img.src="assets/penalty_goalkeepers.webp";img.alt="انتخاب دروازه‌بان";sel.append(img);
+  const grid=el("div","choice-grid");
+  (d.goalkeepers||[]).forEach(x=>grid.append(penaltyButton(x.name,()=>selectPenalty("goalkeeper",x.key),"gold")));
+  sel.append(grid);
+ }else{
+  const sn=(d.strikers||[]).find(x=>x.key===s.striker)?.name||s.striker;
+  const gn=(d.goalkeepers||[]).find(x=>x.key===s.goalkeeper)?.name||s.goalkeeper;
+  sel.append(penaltyRow("⚽ مهاجم: "+sn,"🔒 انتخاب ثبت و قفل شده"));
+  sel.append(penaltyRow("🧤 دروازه‌بان: "+gn,"🔒 انتخاب ثبت و قفل شده"));
+ }
+ const active=document.getElementById("penaltyActive");active.textContent="";
+ if(d.active_match){
+  const m=d.active_match;
+  const myClub=m.my_side==="challenger"?m.challenger_club:m.opponent_club;
+  const oppClub=m.my_side==="challenger"?m.opponent_club:m.challenger_club;
+  const myGoals=m.my_side==="challenger"?m.challenger_goals:m.opponent_goals;
+  const oppGoals=m.my_side==="challenger"?m.opponent_goals:m.challenger_goals;
+  active.append(el("div","muted","مسابقه فعال · ضربه "+(Number(m.kick_no)+1)));
+  const score=el("div","penalty-score");
+  const a=el("div","");a.append(el("span","",myClub),el("br"),el("strong","",String(myGoals)));
+  const b=el("div","");b.append(el("span","","حریف"),el("br"),el("strong","",String(oppGoals)));
+  score.append(a,el("strong","","-"),b);active.append(score);
+  active.append(el("p","muted",m.my_role==="shooter"?"نقش شما: زننده ضربه":"نقش شما: دروازه‌بان"));
+  if(m.my_choice_submitted)active.append(el("div","empty","انتخاب شما ثبت شد؛ منتظر انتخاب حریف بمان."));
+  else{
+   active.append(el("p","muted","جهت موردنظر را انتخاب کن:"));
+   const grid=el("div","choice-grid");
+   ["چپ","وسط","راست"].forEach(x=>grid.append(penaltyButton(x,()=>choosePenalty(m.id,x),"gold")));
+   active.append(grid);
+  }
+  active.append(el("p","small","وضعیت حریف: "+(m.opponent_choice_submitted?"انتخاب ثبت شده":"در انتظار انتخاب")));
+ }else active.append(el("div","empty","در حال حاضر مسابقه فعالی نداری."));
+ const incoming=document.getElementById("penaltyIncoming");incoming.textContent="";
+ if(!d.incoming?.length)incoming.append(el("div","empty","درخواست دریافتی نداری."));
+ (d.incoming||[]).forEach(x=>{
+  const box=el("div","player"),info=el("div","player-info");
+  info.append(el("b","","دعوت از "+x.challenger_club),el("span","small","شناسه مسابقه: "+x.id));
+  const actions=el("div","");actions.append(penaltyButton("قبول",()=>respondPenalty(x.id,"accept"),"green"),penaltyButton("رد",()=>respondPenalty(x.id,"decline"),"danger"));
+  box.append(info,actions);incoming.append(box);
+ });
+ const opponents=document.getElementById("penaltyOpponents");opponents.textContent="";
+ if(!s.striker||!s.goalkeeper)opponents.append(el("div","empty","برای دعوت حریف ابتدا هر دو بازیکن را انتخاب کن."));
+ else if(!d.opponents?.length)opponents.append(el("div","empty","فعلاً حریف آماده‌ای پیدا نشد."));
+ (d.opponents||[]).forEach(x=>{
+  opponents.append(penaltyRow(x.club_name,"آماده مسابقه",penaltyButton("دعوت",()=>challengePenalty(x.user_id),"gold")));
+ });
+ const outgoing=document.getElementById("penaltyOutgoing");outgoing.textContent="";
+ (d.outgoing||[]).forEach(x=>outgoing.append(penaltyRow("دعوت برای "+x.opponent_club,"در انتظار پاسخ حریف · #"+x.id)));
+ const recent=document.getElementById("penaltyRecent");recent.textContent="";
+ if(!d.recent?.length)recent.append(el("div","empty","هنوز مسابقه‌ای ثبت نشده است."));
+ (d.recent||[]).forEach(x=>recent.append(penaltyRow(x.challenger_club+"  مقابل  "+x.opponent_club,
+  x.status==="finished"?"نتیجه: "+x.challenger_goals+" - "+x.opponent_goals:"درخواست رد شده")));
+}
+async function selectPenalty(kind,choice){
+ try{await api("/api/penalty/select",{kind,choice});setStatus("انتخاب با موفقیت ثبت شد.");await loadPenalty();}
+ catch(e){setStatus(e.message,true);}
+}
+async function challengePenalty(opponent_user_id){
+ try{const d=await api("/api/penalty/challenge",{opponent_user_id});setStatus(d.message||"دعوت ارسال شد.");await loadPenalty();}
+ catch(e){setStatus(e.message,true);}
+}
+async function respondPenalty(match_id,action){
+ try{const d=await api("/api/penalty/respond",{match_id,action});setStatus(d.message||"پاسخ ثبت شد.");await loadPenalty();}
+ catch(e){setStatus(e.message,true);}
+}
+async function choosePenalty(match_id,direction){
+ try{
+  const d=await api("/api/penalty/choose",{match_id,direction});
+  setStatus(d.resolved?(d.message+" · نتیجه "+d.challenger_goals+" - "+d.opponent_goals):d.message);
+  await loadPenalty();
+ }catch(e){setStatus(e.message,true);}
+}
+
 window.addEventListener("load",startApp);
 </script>
 </body>
