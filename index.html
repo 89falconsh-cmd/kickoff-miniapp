@@ -906,93 +906,122 @@ nav button:active{transform:scale(.94)}
 }
 
 
-/* KICKOFF ARENA - INTRO LOADING */
+
+/* CLUB LEGEND - CINEMATIC INTRO */
 #kickoffLoading{
  position:fixed;inset:0;z-index:99999;display:flex;align-items:center;
  justify-content:center;overflow:hidden;padding:28px 22px;
- background:
-  radial-gradient(ellipse at 50% 70%,#25452d 0%,#101d20 32%,transparent 65%),
-  linear-gradient(180deg,#080d19 0%,#111b2b 48%,#080d13 100%);
+ background:radial-gradient(ellipse at 50% 72%,#5b171d 0%,#1b1018 34%,transparent 68%),
+ linear-gradient(180deg,#050609 0%,#101018 52%,#050609 100%);
  color:#fff;opacity:1;visibility:visible;
- transition:opacity .65s ease,visibility .65s ease;
+ transition:opacity .75s ease,visibility .75s ease;isolation:isolate;
 }
 #kickoffLoading.hidden{opacity:0;visibility:hidden;pointer-events:none}
 #kickoffLoading .loading-stadium{
  position:absolute;inset:0;overflow:hidden;
- background:
-  radial-gradient(ellipse at 50% 100%,#4b8a4c55 0%,transparent 52%),
-  repeating-linear-gradient(90deg,transparent 0 34px,#ffffff08 35px 36px);
+ background:repeating-linear-gradient(90deg,transparent 0 42px,#ffffff05 43px 44px),
+ radial-gradient(ellipse at 50% 100%,#a52b342c 0%,transparent 58%);
 }
 #kickoffLoading .loading-stadium:before{
- content:"";position:absolute;left:-20%;right:-20%;bottom:-27%;
- height:67%;border:2px solid #d5f3d522;border-radius:50% 50% 0 0;
- background:repeating-linear-gradient(0deg,#245b3a22 0 28px,#80bd6b0b 29px 56px);
- box-shadow:0 -20px 70px #55b86a18;
+ content:"";position:absolute;left:-25%;right:-25%;bottom:-34%;height:72%;
+ border:2px solid #e8c46b35;border-radius:50% 50% 0 0;
+ background:repeating-linear-gradient(0deg,#a52b3420 0 30px,#ffffff08 31px 60px);
+ box-shadow:0 -18px 70px #b72b3925,inset 0 18px 50px #0008;
+ transform:perspective(360px) rotateX(8deg);
 }
 #kickoffLoading .loading-stadium:after{
- content:"";position:absolute;left:50%;bottom:-20%;width:min(82vw,440px);
+ content:"";position:absolute;left:50%;bottom:-24%;width:min(82vw,440px);
  aspect-ratio:1;transform:translateX(-50%);
- border:2px solid #d8f6df25;border-radius:50%;
+ border:2px solid #f0d18a30;border-radius:50%;
+ box-shadow:0 0 45px #dcae4a12;
 }
 #kickoffLoading .loading-light{
- position:absolute;top:8%;width:42vw;height:42vw;max-width:260px;max-height:260px;
- border-radius:50%;filter:blur(35px);opacity:.28;
- background:#d8eaff;animation:loadingGlow 3s ease-in-out infinite alternate;
+ position:absolute;top:7%;width:48vw;height:48vw;max-width:290px;max-height:290px;
+ border-radius:50%;filter:blur(42px);opacity:.34;pointer-events:none;
+ animation:clLight 3.4s ease-in-out infinite alternate;
 }
-#kickoffLoading .light-left{left:-15%}
-#kickoffLoading .light-right{right:-15%;animation-delay:1.2s}
+#kickoffLoading .light-left{left:-18%;background:#c52e3c}
+#kickoffLoading .light-right{right:-18%;background:#e8bd59;animation-delay:1.1s}
 #kickoffLoading .loading-content{
- position:relative;z-index:2;width:min(100%,390px);text-align:center;
+ position:relative;z-index:2;width:min(100%,410px);text-align:center;
  display:flex;flex-direction:column;align-items:center;
+ animation:clReveal 1s cubic-bezier(.2,.8,.2,1) both;
 }
 #kickoffLoading .loading-ball{
- width:92px;height:92px;border-radius:50%;display:grid;place-items:center;
- font-size:62px;line-height:1;
- filter:drop-shadow(0 12px 20px #0009);
- animation:loadingBall 2.2s ease-in-out infinite;
+ width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
+ font-size:68px;line-height:1;
+ filter:drop-shadow(0 0 20px #e4b95766) drop-shadow(0 15px 20px #000b);
+ animation:clBall 3.2s ease-in-out infinite;
 }
 #kickoffLoading .loading-eyebrow{
- margin-top:25px;font-size:9px;letter-spacing:5px;color:#c5d1df;font-weight:bold;
+ margin-top:22px;font-size:9px;letter-spacing:4px;color:#d9c99f;font-weight:800;
 }
 #kickoffLoading .loading-brand{
- direction:ltr;font-size:clamp(34px,10vw,49px);font-weight:1000;
- letter-spacing:-2px;margin-top:8px;line-height:1.1;
- text-shadow:0 5px 25px #0009;
+ direction:ltr;font-size:clamp(39px,11vw,57px);font-weight:1000;
+ letter-spacing:-2.5px;margin-top:8px;line-height:1.05;color:#fff;
+ text-shadow:0 5px 28px #000d,0 0 35px #f5ca6830;
+ animation:clBrand 1.15s .2s cubic-bezier(.16,1,.3,1) both;
 }
 #kickoffLoading .loading-brand span{
- color:#f5ca68;text-shadow:0 0 24px #f5ca6844;
+ color:#f4c65e;text-shadow:0 0 12px #f5ca6866,0 0 32px #f5ca6844;
 }
 #kickoffLoading .loading-subtitle{
- margin-top:15px;font-size:12px;color:#d4dce6;letter-spacing:.2px;
+ margin-top:14px;font-size:12px;color:#e5d9c5;letter-spacing:.3px;
+}
+#kickoffLoading .loading-founder{
+ margin-top:23px;padding:9px 18px;border:1px solid #d6ad5b55;border-radius:999px;
+ background:linear-gradient(110deg,#ffffff08,#d9ad4b18,#ffffff08);
+ box-shadow:0 0 24px #d9ad4b12,inset 0 1px #ffffff12;
+ direction:ltr;font-size:10px;letter-spacing:2.4px;font-weight:900;color:#f3cc72;
+}
+#kickoffLoading .loading-founder small{
+ display:block;margin-bottom:4px;font-size:8px;letter-spacing:2px;
+ color:#b8a98b;font-weight:700;
 }
 #kickoffLoading .loading-progress{
- width:min(78%,270px);height:5px;margin-top:35px;
- background:#ffffff20;border-radius:20px;overflow:hidden;
- box-shadow:0 0 15px #0008;
+ width:min(78%,280px);height:6px;margin-top:30px;
+ background:#ffffff18;border:1px solid #ffffff20;border-radius:20px;overflow:hidden;
+ box-shadow:0 0 18px #0009;
 }
 #kickoffLoading .loading-progress i{
- display:block;width:35%;height:100%;border-radius:20px;
- background:linear-gradient(90deg,#bd8735,#ffe59a,#f3bd4d);
- box-shadow:0 0 14px #f5ca68aa;
- animation:loadingProgress 2.5s ease-in-out infinite;
+ display:block;width:38%;height:100%;border-radius:20px;
+ background:linear-gradient(90deg,#a92835,#f4c65e,#fff0b8);
+ box-shadow:0 0 16px #f5ca68aa;animation:clProgress 2.4s ease-in-out infinite;
 }
 #kickoffLoading .loading-caption{
- margin-top:13px;font-size:10px;color:#aab8c9;
+ margin-top:13px;font-size:10px;color:#b9b2a5;
  animation:loadingPulse 1.5s ease-in-out infinite;
 }
 #kickoffLoading .loading-season{
  position:absolute;z-index:2;bottom:calc(22px + env(safe-area-inset-bottom));
- font-size:9px;letter-spacing:3px;color:#ffffff70;
+ font-size:9px;letter-spacing:3px;color:#ffffff70;direction:ltr;
 }
-@keyframes loadingBall{
- 0%,100%{transform:translateY(0) rotate(-18deg)}
- 50%{transform:translateY(-15px) rotate(18deg)}
+@keyframes clBall{
+ 0%,100%{transform:translateY(0) rotate(-22deg) scale(1)}
+ 50%{transform:translateY(-17px) rotate(338deg) scale(1.06)}
 }
-@keyframes loadingGlow{from{opacity:.15;transform:scale(.8)}to{opacity:.42;transform:scale(1.2)}}
-@keyframes loadingProgress{0%{width:8%;transform:translateX(0)}50%{width:78%}100%{width:8%;transform:translateX(0)}}
-@keyframes loadingPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes clLight{
+ from{opacity:.17;transform:scale(.82)}
+ to{opacity:.48;transform:scale(1.18)}
+}
+@keyframes clProgress{
+ 0%{width:9%}50%{width:88%}100%{width:9%}
+}
+@keyframes clReveal{
+ from{opacity:0;transform:translateY(22px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes clBrand{
+ from{opacity:0;transform:translateY(15px) scale(.92);filter:blur(7px)}
+ to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes loadingPulse{
+ 0%,100%{opacity:.55}50%{opacity:1}
+}
 @media(prefers-reduced-motion:reduce){
- #kickoffLoading *,#kickoffLoading *:before,#kickoffLoading *:after{animation:none!important}
+ #kickoffLoading *,#kickoffLoading *:before,#kickoffLoading *:after{
+  animation:none!important;transition:none!important
+ }
 }
 
 
@@ -1287,19 +1316,20 @@ tr:nth-child(even):not(.mine) { background: #ffffff05; }
 </head>
 <body>
 
-<div id="kickoffLoading" role="status" aria-label="در حال بارگذاری KICKOFF ARENA">
+<div id="kickoffLoading" role="status" aria-label="در حال بارگذاری CLUB LEGEND">
  <div class="loading-stadium"></div>
  <div class="loading-light light-left"></div>
  <div class="loading-light light-right"></div>
  <div class="loading-content">
   <div class="loading-ball">⚽</div>
   <div class="loading-eyebrow">THE ULTIMATE FOOTBALL EXPERIENCE</div>
-  <div class="loading-brand">KICKOFF <span>ARENA</span></div>
-  <div class="loading-subtitle">مسیر قهرمانی از اینجا شروع می‌شود</div>
+  <div class="loading-brand">CLUB <span>LEGEND</span></div>
+  <div class="loading-subtitle">افسانه باشگاهت را بساز</div>
+  <div class="loading-founder"><small>GAME FOUNDER</small>POWER COMPANY</div>
   <div class="loading-progress"><i></i></div>
-  <div class="loading-caption">در حال آماده‌سازی زمین بازی...</div>
+  <div class="loading-caption">در حال آماده‌سازی دنیای فوتبال...</div>
  </div>
- <div class="loading-season">SEASON 2026 · GAME ON</div>
+ <div class="loading-season">CLUB LEGEND · GAME ON</div>
 </div>
 
 <header>
