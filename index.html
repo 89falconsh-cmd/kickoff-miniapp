@@ -1518,11 +1518,33 @@ tr:nth-child(even):not(.mine) { background: #ffffff05; }
 
 
 <style>
+#page-wheel{
+    padding:18px 12px 30px;
+    background:
+      radial-gradient(ellipse at 50% 35%,#3b1720 0%,#111018 48%,#08090e 100%);
+    border-radius:22px;
+    overflow:hidden;
+}
+#page-wheel h2{
+    color:#ffe3a0;
+    font-size:25px;
+    letter-spacing:1px;
+    text-shadow:0 0 18px #d99a3655;
+}
 .wheel-stage{
     position:relative;
-    width:min(84vw,340px);
-    margin:30px auto;
+    width:min(86vw,350px);
+    margin:34px auto 25px;
     direction:ltr;
+    filter:drop-shadow(0 15px 25px #000b);
+}
+.wheel-stage:before{
+    content:"";
+    position:absolute;
+    inset:-13px;
+    border-radius:50%;
+    background:conic-gradient(#fff0b0,#a76b16,#fff0b0,#7d4410,#ffe7a0);
+    box-shadow:0 0 24px #e6ad3966;
 }
 .wheel-disc{
     position:relative;
@@ -1530,83 +1552,158 @@ tr:nth-child(even):not(.mine) { background: #ffffff05; }
     aspect-ratio:1;
     border-radius:50%;
     box-sizing:border-box;
-    border:9px solid #d5a63d;
+    border:7px solid #3c260f;
     background:conic-gradient(
-        #a91526 0deg 45deg,
-        #20212b 45deg 90deg,
-        #b78019 90deg 135deg,
-        #72152b 135deg 180deg,
-        #a91526 180deg 225deg,
-        #20212b 225deg 270deg,
-        #b78019 270deg 315deg,
-        #72152b 315deg 360deg
+      #9f172b 0deg 45deg,
+      #171923 45deg 90deg,
+      #bd8426 90deg 135deg,
+      #24151d 135deg 180deg,
+      #9f172b 180deg 225deg,
+      #171923 225deg 270deg,
+      #bd8426 270deg 315deg,
+      #24151d 315deg 360deg
     );
-    box-shadow:
-        0 0 0 4px #6b4818,
-        0 0 25px #e6ad3944,
-        inset 0 0 20px #0008;
-    transition:transform 5s cubic-bezier(.12,.65,.12,1);
+    box-shadow:inset 0 0 25px #000c,0 0 0 3px #f4ca70;
+    transition:transform 5s cubic-bezier(.10,.72,.08,1);
     will-change:transform;
+    overflow:hidden;
+}
+.wheel-disc:after{
+    content:"";
+    position:absolute;
+    inset:8px;
+    border:2px solid #ffe4a077;
+    border-radius:50%;
+    pointer-events:none;
 }
 .wheel-label{
     position:absolute;
     left:50%;
     top:50%;
-    font-size:clamp(23px,7vw,34px);
+    width:66px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    color:#fff4d2;
+    font-size:25px;
     line-height:1;
-    text-shadow:0 2px 6px #0009;
+    font-weight:900;
+    text-align:center;
+    text-shadow:0 2px 5px #000;
+    filter:drop-shadow(0 3px 4px #000);
+}
+.wheel-label small{
+    font-size:10px;
+    line-height:1.2;
+    white-space:nowrap;
+    color:#ffe7a4;
 }
 .wheel-pointer{
     position:absolute;
-    z-index:5;
-    top:-14px;
+    z-index:6;
+    top:-19px;
     left:50%;
     transform:translateX(-50%);
     width:0;
     height:0;
-    border-left:17px solid transparent;
-    border-right:17px solid transparent;
-    border-top:33px solid #ffdc72;
-    filter:drop-shadow(0 3px 4px #000);
+    border-left:19px solid transparent;
+    border-right:19px solid transparent;
+    border-top:39px solid #ffe39a;
+    filter:drop-shadow(0 4px 5px #000);
 }
 .wheel-hub{
     position:absolute;
-    z-index:3;
+    z-index:7;
     top:50%;
     left:50%;
     transform:translate(-50%,-50%);
-    width:52px;
-    height:52px;
+    width:64px;
+    height:64px;
     border-radius:50%;
-    background:radial-gradient(circle,#fff1ad,#d5a63d 55%,#80500d);
-    border:3px solid #ffdd83;
-    box-shadow:0 3px 10px #0009;
+    background:radial-gradient(circle at 35% 30%,#fff5c9,#dba43c 55%,#74420d);
+    border:4px solid #fff0b0;
+    box-shadow:0 0 0 5px #38230f,0 0 22px #ffd36b99;
     display:grid;
     place-items:center;
-    font-size:25px;
+    font-size:29px;
 }
 .wheel-action{
     display:block;
-    width:min(85%,300px);
-    margin:20px auto;
-    padding:14px;
-    border:1px solid #ffdc78;
-    border-radius:15px;
-    background:linear-gradient(135deg,#ffdf83,#b77c16);
-    color:#211500;
+    width:min(88%,310px);
+    margin:25px auto 18px;
+    padding:16px;
+    border:1px solid #ffe3a0;
+    border-radius:16px;
+    background:linear-gradient(115deg,#fff0b0,#d59a32 48%,#8d5513);
+    color:#211506;
     font-size:19px;
-    font-weight:bold;
+    font-weight:900;
     cursor:pointer;
+    box-shadow:0 7px 22px #d69a3544,inset 0 1px 0 #fff8;
 }
 .wheel-action:disabled{
-    opacity:.6;
+    opacity:.65;
     cursor:wait;
 }
 #wheelResult{
     text-align:center;
-    min-height:32px;
-    font-weight:bold;
-    color:#ffda76;
+    min-height:48px;
+    padding:12px;
+    margin:10px auto;
+    max-width:330px;
+    border:1px solid #d5a63d66;
+    border-radius:14px;
+    background:linear-gradient(135deg,#251820,#15151d);
+    color:#ffe09a;
+    font-weight:900;
+    font-size:16px;
+}
+.zidane-reward-card{
+    width:min(270px,85%);
+    margin:18px auto;
+    padding:12px;
+    border:2px solid #f5d477;
+    border-radius:18px;
+    background:linear-gradient(145deg,#493416,#17131a 58%,#8c5c18);
+    box-shadow:0 0 25px #e6b94b66,inset 0 0 18px #f7d77a22;
+    color:#ffe9ad;
+    text-align:center;
+    animation:zidaneReveal .7s ease both;
+}
+.zidane-reward-card .zidane-rating{
+    font-size:38px;
+    font-weight:1000;
+    line-height:1;
+    color:#ffe58a;
+    text-shadow:0 0 12px #ffcf52;
+}
+.zidane-reward-card .zidane-position{
+    font-size:13px;
+    color:#e8c879;
+    margin:5px 0 10px;
+}
+.zidane-reward-card .zidane-portrait{
+    height:125px;
+    display:grid;
+    place-items:center;
+    font-size:76px;
+    background:radial-gradient(ellipse,#d8a84c55,#17131a 70%);
+    border-radius:12px;
+}
+.zidane-reward-card .zidane-name{
+    margin-top:10px;
+    font-size:20px;
+    font-weight:1000;
+    letter-spacing:1px;
+}
+.zidane-reward-card .zidane-country{
+    font-size:13px;
+    margin-top:5px;
+}
+@keyframes zidaneReveal{
+    from{opacity:0;transform:scale(.75) translateY(15px)}
+    to{opacity:1;transform:scale(1) translateY(0)}
 }
 </style>
 
@@ -2649,14 +2746,24 @@ window.addEventListener("load",()=>{updateSoundButton();startApp()});
 let wheelAngle = 0;
 let wheelBusy = false;
 
-const wheelIcons = ["🪙","🪙","🪙","💎","💎","⭐","⭐","👑"];
+const wheelPrizes = [
+    {icon:"🪙", title:"۱۰۰ سکه"},
+    {icon:"🪙", title:"۲۰۰ سکه"},
+    {icon:"🪙", title:"۳۰۰ سکه"},
+    {icon:"💎", title:"۱ الماس"},
+    {icon:"💎", title:"۲ الماس"},
+    {icon:"⭐", title:"۵۰ XP"},
+    {icon:"⭐", title:"۱۰۰ XP"},
+    {icon:"👑", title:"زیدان ۹۹"}
+];
+const wheelIcons = wheelPrizes.map(p=>p.icon);
 
 (function(){
     const disc = document.getElementById("wheelDisc");
-    wheelIcons.forEach((icon,i)=>{
+    wheelPrizes.forEach((prize,i)=>{
         const label = document.createElement("span");
         label.className = "wheel-label";
-        label.textContent = icon;
+        label.innerHTML = prize.icon + "<small>" + prize.title + "</small>";
         const angle = i*45+22.5;
         label.style.transform =
             `translate(-50%,-50%) rotate(${angle}deg) translateY(calc(-1 * min(28vw,112px))) rotate(${-angle}deg)`;
@@ -2696,7 +2803,21 @@ async function spinVisualWheel(){
         btn.textContent = "در حال چرخش...";
 
         setTimeout(()=>{
-            result.textContent = wheelIcons[index] + " جایزه شما: " + data.prize.title;
+            if (data.prize.key === "zidane" || index === 7) {
+                result.innerHTML = `
+                    <div>🏆 تبریک! اسطوره جدید باشگاهت</div>
+                    <div class="zidane-reward-card">
+                        <div class="zidane-rating">99</div>
+                        <div class="zidane-position">CAM · هافبک هجومی</div>
+                        <div class="zidane-portrait">👑</div>
+                        <div class="zidane-name">ZINEDINE ZIDANE</div>
+                        <div class="zidane-country">🇫🇷 FRANCE · LEGEND</div>
+                    </div>
+                    <div>زین‌الدین زیدان به تیمت اضافه شد!</div>
+                `;
+            } else {
+                result.textContent = wheelIcons[index] + " جایزه شما: " + data.prize.title;
+            }
             btn.textContent = "استفاده شد؛ فردا برگرد!";
             btn.disabled = true;
             wheelBusy = false;
