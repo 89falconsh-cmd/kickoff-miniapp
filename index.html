@@ -2648,11 +2648,8 @@ window.addEventListener("load",()=>{updateSoundButton();startApp()});
 <script>
 let wheelAngle = 0;
 let wheelBusy = false;
-const wheelIcons = ["🪙","💎","🎁","⭐","🪙","🏆","💎","🎉"];
-const wheelNames = [
-    "سکه","کریستال","هدیه","ستاره",
-    "سکه","جام","کریستال","جشن"
-];
+
+const wheelIcons = ["🪙","🪙","🪙","💎","💎","⭐","⭐","👑"];
 
 (function(){
     const disc = document.getElementById("wheelDisc");
@@ -2667,7 +2664,7 @@ const wheelNames = [
     });
 })();
 
-function spinVisualWheel(){
+async function spinVisualWheel(){
     if(wheelBusy) return;
 
     wheelBusy = true;
@@ -2676,25 +2673,48 @@ function spinVisualWheel(){
     const result = document.getElementById("wheelResult");
 
     btn.disabled = true;
-    btn.textContent = "در حال چرخش...";
+    btn.textContent = "در حال بررسی و چرخش...";
     result.textContent = "";
 
-    const index = Math.floor(Math.random()*8);
-    const target = (360-(index*45+22.5))%360;
-    const current = wheelAngle%360;
-    const delta = (target-current+360)%360;
+    try {
+        const data = await api("/api/wheel/spin");
+        if (!data.success || !data.prize) {
+            throw new Error("پاسخ جایزه از سرور معتبر نیست.");
+        }
 
-    wheelAngle += 360*6 + delta;
-    disc.style.transform = `rotate(${wheelAngle}deg)`;
+        const index = Number(data.prize.index);
+        if (!Number.isInteger(index) || index < 0 || index > 7) {
+            throw new Error("شماره جایزه نامعتبر است.");
+        }
 
-    setTimeout(()=>{
-        result.textContent =
-            wheelIcons[index]+" نتیجه: "+wheelNames[index];
-        btn.disabled = false;
-        btn.textContent = "🎡 دوباره بچرخون";
+        const target = (360-(index*45+22.5))%360;
+        const current = wheelAngle%360;
+        const delta = (target-current+360)%360;
+
+        wheelAngle += 360*6 + delta;
+        disc.style.transform = `rotate(${wheelAngle}deg)`;
+        btn.textContent = "در حال چرخش...";
+
+        setTimeout(()=>{
+            result.textContent = wheelIcons[index] + " جایزه شما: " + data.prize.title;
+            btn.textContent = "استفاده شد؛ فردا برگرد!";
+            btn.disabled = true;
+            wheelBusy = false;
+        }, 5100);
+
+    } catch(error) {
+        result.textContent = "⚠️ " + (error.message || "خطا در دریافت جایزه");
+        if ((error.message || "").includes("قبلاً")) {
+            btn.textContent = "امروز استفاده شده";
+            btn.disabled = true;
+        } else {
+            btn.disabled = false;
+            btn.textContent = "🎡 دوباره تلاش کن";
+        }
         wheelBusy = false;
-    },5100);
+    }
 }
+
 </script>
 
 </body>
