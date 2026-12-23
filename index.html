@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box}
 :root{--bg:#090b12;--card:#141824;--soft:#1d2432;--border:#30394a;--text:#f7f8fc;--muted:#9ba6b8;--gold:#f3c65e;--red:#e43d50;--green:#32c98a;--blue:#61c9f4}
-body{margin:0;padding:16px 14px 100px;background:radial-gradient(ellipse at 50% -15%,#38202b 0%,#111522 42%,#090b12 78%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+body{margin:0;padding:12px 12px 28px;background:radial-gradient(ellipse at 50% -15%,#38202b 0%,#111522 42%,#090b12 78%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(115deg,transparent 0 42px,#ffffff 43px,transparent 44px 88px);z-index:-1}
 body.light{--bg:#eef1f7;--card:#fff;--soft:#e7ebf2;--border:#d7deea;--text:#171d29;--muted:#667085;background:#eef1f7}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 14px}
@@ -36,10 +36,20 @@ button.danger{background:#812b3c}
 .player-info{min-width:0;flex:1}.player-info b,.item b{display:block;font-size:13px;margin-bottom:5px}
 .tag,.badge{font-size:10px;color:var(--gold);background:#3a3020;padding:6px 9px;border-radius:9px;white-space:nowrap}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.actions button{flex:1}
-nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;background:rgba(13,17,26,.97);border-top:1px solid #333b4b;padding:8px 4px calc(9px + env(safe-area-inset-bottom));z-index:10;backdrop-filter:blur(16px)}
+nav{display:none;position:fixed;bottom:0;left:0;right:0;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;background:rgba(13,17,26,.97);border-top:1px solid #333b4b;padding:8px 4px calc(9px + env(safe-area-inset-bottom));z-index:10;backdrop-filter:blur(16px)}
 nav button{background:transparent;color:#8993a5;padding:8px 1px;font-size:9px;line-height:1.8;border-radius:10px;min-width:0}
 nav button.active{background:#38252e;color:#ffd36d;box-shadow:inset 0 0 0 1px #70404b}
 .page{display:none}.page.active{display:block}
+.market-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.market-row:last-child{border-bottom:0}
+.market-info{min-width:0;flex:1}
+.market-info b{display:block;font-size:13px;margin-bottom:5px}
+.market-meta{font-size:11px;color:var(--muted);line-height:1.8}
+.market-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.market-actions button{font-size:11px;padding:8px 10px}
+.market-price{color:var(--gold);font-size:12px;font-weight:800;white-space:nowrap}
+.market-empty{padding:14px 0;text-align:center;color:var(--muted);font-size:12px}
+
 table{width:100%;border-collapse:collapse;font-size:10px;text-align:center}
 th,td{padding:10px 4px;border-bottom:1px solid var(--border);white-space:nowrap}
 th{color:var(--gold)}tr.mine{background:var(--soft)}
@@ -48,7 +58,7 @@ input,select{width:100%;background:var(--soft);color:var(--text);border:1px soli
 .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .small{font-size:11px;color:var(--muted)}
 .hero{position:relative;overflow:hidden;border-radius:23px;padding:22px 18px;margin-bottom:13px;min-height:190px;background:radial-gradient(ellipse at 85% 40%,#8d263a 0%,#421d2b 30%,#171c29 72%);border:1px solid #75404a;box-shadow:0 12px 32px #0005}
-.hero:after{content:"⚽";position:absolute;right:8px;bottom:-24px;font-size:145px;opacity:.13;transform:rotate(-18deg)}
+.home-hero:after{content:"⚽";position:absolute;right:8px;bottom:-24px;font-size:145px;opacity:.13;transform:rotate(-18deg)}
 .hero-kicker{font-size:10px;color:#f2c86d;letter-spacing:2px;font-weight:bold}
 .hero h1{font-size:25px;line-height:1.5;margin:12px 0 5px;font-weight:900;max-width:75%}
 .hero p{font-size:11px;color:#d4cbd0;margin:0;max-width:72%;line-height:1.9}
@@ -63,11 +73,1239 @@ input,select{width:100%;background:var(--soft);color:var(--text);border:1px soli
 .penalty-score{display:flex;align-items:center;justify-content:space-around;text-align:center;padding:18px;background:linear-gradient(120deg,#29202b,#182334);border-radius:16px;margin:12px 0}
 .penalty-score strong{font-size:30px;color:var(--gold)}
 .penalty-score span{font-size:11px;color:var(--muted)}
+
+.home-hero{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;min-height:190px;max-height:270px;border-radius:20px;padding:17px 16px;margin-bottom:13px;background:radial-gradient(ellipse at 78% 45%,#8f293d 0%,#4a1b2b 34%,#171b27 72%);border:1px solid #9a4a50;box-shadow:0 14px 34px #0008}
+.home-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,10,16,.96),rgba(8,10,16,.74) 45%,rgba(8,10,16,.08)),repeating-linear-gradient(0deg,transparent 0 24px,#ffffff0a 25px 26px)}
+.home-hero:after{content:"JUDE\\A BELLINGHAM";white-space:pre;position:absolute;z-index:-1;right:3%;bottom:5%;font-size:clamp(25px,8vw,54px);line-height:.95;font-weight:1000;font-style:italic;letter-spacing:-2px;color:#ffffff17}
+.home-hero .hero-kicker{font-size:9px;color:#f5cf72;letter-spacing:1.5px;font-weight:bold}
+.home-hero h1{font-size:clamp(19px,5vw,27px);line-height:1.35;margin:10px 0 5px;font-weight:900;max-width:68%}
+.home-hero p{font-size:10px;color:#e0d5d8;margin:0;max-width:65%;line-height:1.8}
+.home-hero .hero-action{margin-top:12px;position:relative;z-index:1;padding:10px 13px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 14px}
+.quick{min-height:84px;padding:13px;background:linear-gradient(145deg,#242431,#111722);border:1px solid #4b3b40;border-radius:15px;text-align:right;color:var(--text);box-shadow:0 7px 18px #0004}
+.quick b{display:block;font-size:12px;margin:6px 0 3px}
+.quick span{font-size:22px}
+.quick small{font-size:9px;color:var(--muted)}
+.home-topline{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 10px;color:var(--muted);font-size:10px}
+.home-topline strong{color:var(--gold);font-size:11px}
+.home-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 13px}
+.home-stats .stat{padding:11px;border-color:#51404a;background:linear-gradient(145deg,#242433,#141923)}
+.home-stats .value{font-size:22px}
+
+
+/* KICKOFF GAME UI - VISUAL UPGRADE */
+:root{
+ --bg:#070910;
+ --card:#111725;
+ --soft:#1a2332;
+ --border:#343e50;
+ --gold:#ffd36b;
+ --red:#ed4056;
+ --muted:#a3afc2;
+}
+html{scroll-behavior:smooth;background:#070910}
+body{
+ background:
+  radial-gradient(ellipse at 50% -10%,#612638 0%,transparent 42%),
+  radial-gradient(ellipse at 100% 55%,#172b42 0%,transparent 38%),
+  linear-gradient(180deg,#0b0e18 0%,#080b12 55%,#101522 100%);
+ background-attachment:fixed;
+ padding:12px 12px 30px;
+}
+body:after{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ opacity:.18;
+ background:
+  linear-gradient(90deg,transparent 49.8%,#ffffff0b 50%,transparent 50.2%),
+  repeating-linear-gradient(0deg,transparent 0 64px,#ffffff08 65px 66px);
+}
+header{
+ position:relative;
+ padding:10px 11px;
+ margin:0 0 12px;
+ border:1px solid #ffffff16;
+ border-radius:17px;
+ background:linear-gradient(110deg,#171d2bdc,#101522e8);
+ box-shadow:0 8px 26px #0005,inset 0 1px #ffffff12;
+ backdrop-filter:blur(14px);
+}
+header h2{font-size:16px;text-shadow:0 2px 12px #000}
+.sound-toggle{padding:8px 10px;background:#273346;border:1px solid #53627a;color:#fff;border-radius:11px;font-size:10px;white-space:nowrap;flex-shrink:0}
+header h2{min-width:0;flex:1}
+.coins,.crystals{
+ border-radius:11px;
+ background:linear-gradient(145deg,#272b35,#171d29);
+ box-shadow:inset 0 1px #ffffff12,0 4px 12px #0003;
+}
+#status{
+ padding:8px 11px;
+ border-radius:10px;
+ background:#111827aa;
+ border:1px solid #ffffff0d;
+ min-height:34px;
+ margin:0 1px 13px;
+}
+.card{
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(145deg,#1b2434f5,#101622f7);
+ border:1px solid #ffffff19;
+ border-radius:19px;
+ box-shadow:0 12px 28px #0005,inset 0 1px #ffffff0b;
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.card:before{
+ content:"";position:absolute;inset:0 0 auto;height:1px;
+ background:linear-gradient(90deg,transparent,#ffffff35,transparent);
+ pointer-events:none;
+}
+button{
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 5px 14px #0003,inset 0 1px #ffffff24;
+ transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+button:active{transform:scale(.965);filter:brightness(1.15)}
+button:not(:disabled):hover{filter:brightness(1.12);box-shadow:0 7px 20px #0005}
+button:after{
+ content:"";position:absolute;top:-80%;left:-55%;width:35%;height:260%;
+ background:linear-gradient(90deg,transparent,#ffffff22,transparent);
+ transform:rotate(22deg);transition:left .55s ease;pointer-events:none;
+}
+button:not(:disabled):hover:after{left:130%}
+.page.active{animation:pageEnter .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageEnter{
+ from{opacity:0;transform:translateY(12px) scale(.99);filter:blur(2px)}
+ to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+.home-hero{
+ background:
+  radial-gradient(ellipse at 78% 38%,#b2384b 0%,#69263a 27%,transparent 60%),
+  linear-gradient(115deg,#090e19 0%,#171c2a 48%,#381b2b 100%);
+ border:1px solid #b65b61;
+ box-shadow:0 18px 38px #0008,inset 0 1px #ffffff24;
+}
+.home-hero:before{
+ background:
+  linear-gradient(90deg,#080b13f5 0%,#080b13c9 46%,#080b1310 100%),
+  repeating-linear-gradient(0deg,transparent 0 23px,#ffffff0a 24px 25px);
+}
+.home-hero:after{
+ animation:nameGlow 4s ease-in-out infinite alternate;
+ text-shadow:0 0 35px #f4c76b20;
+}
+@keyframes nameGlow{
+ from{opacity:.55;transform:translateX(0) scale(1)}
+ to{opacity:1;transform:translateX(-5px) scale(1.025)}
+}
+.home-topline{letter-spacing:.2px}
+.home-topline strong{text-shadow:0 0 15px #f3c65e55}
+.home-stats .stat{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#242d3d,#111824);
+ box-shadow:0 7px 18px #0004,inset 0 1px #ffffff12;
+}
+.home-stats .stat:after{
+ content:"";position:absolute;width:70px;height:70px;border-radius:50%;
+ left:-24px;bottom:-38px;background:#f3c65e12;filter:blur(3px);
+}
+.quick-grid{gap:10px}
+.quick{
+ position:relative;overflow:hidden;
+ min-height:100px;
+ background:linear-gradient(145deg,#252d3d,#121925);
+ border:1px solid #ffffff1b;
+ box-shadow:0 8px 18px #0004,inset 0 1px #ffffff12;
+ transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.quick:active{transform:scale(.97)}
+.quick:before{
+ content:"";position:absolute;inset:auto -15px -34px auto;
+ width:75px;height:75px;border-radius:50%;
+ background:#e9b95712;filter:blur(2px);
+}
+.quick span{display:inline-block;filter:drop-shadow(0 3px 7px #0008)}
+.quick b,.quick small{position:relative}
+.section-title{gap:8px}
+.section-title h3{letter-spacing:-.3px}
+.badge,.tag{
+ border:1px solid #f3c65e24;
+ background:linear-gradient(135deg,#4a3924,#30291f);
+ box-shadow:inset 0 1px #ffffff10;
+}
+.stat,.player,.item,.match{
+ transition:background .2s ease;
+}
+.player,.item,.match{border-bottom-color:#ffffff12}
+input,select{
+ border-color:#ffffff22;
+ background:linear-gradient(145deg,#202a3a,#141b28);
+}
+input:focus,select:focus{
+ outline:none;border-color:#e9bd60;
+ box-shadow:0 0 0 3px #e9bd601c;
+}
+.penalty-art{
+ box-shadow:0 12px 25px #0006;
+}
+.penalty-score{
+ border:1px solid #ffffff19;
+ background:linear-gradient(120deg,#382431,#17283a);
+ box-shadow:inset 0 1px #ffffff12,0 8px 22px #0004;
+}
+@media(min-width:650px){
+ body{max-width:760px;margin:0 auto;padding-left:20px;padding-right:20px}
+ .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+
+/* KICKOFF NAV REDESIGN */
+body{padding-bottom:105px}
+nav{
+ display:grid!important;
+ position:fixed;
+ left:10px;right:10px;bottom:10px;
+ grid-template-columns:repeat(8,minmax(0,1fr));
+ gap:3px;
+ padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+ border:1px solid #ffffff20;
+ border-radius:20px;
+ background:linear-gradient(145deg,rgba(29,35,49,.97),rgba(9,13,22,.98));
+ box-shadow:0 12px 35px #000b,inset 0 1px #ffffff18;
+ backdrop-filter:blur(20px);
+}
+nav button{
+ min-width:0;padding:8px 1px;
+ border:1px solid transparent;
+ border-radius:12px;
+ background:transparent;
+ color:#aeb8c9;
+ font-size:9px;line-height:1.8;
+ box-shadow:none;
+}
+nav button:after{display:none}
+nav button.active{
+ color:#ffdc83;
+ border-color:#f3c65e35;
+ background:linear-gradient(145deg,#59432b,#302633);
+ box-shadow:0 0 16px #f3c65e20,inset 0 1px #ffffff20;
+}
+nav button:active{transform:scale(.94)}
+@media(min-width:650px){
+ nav{left:50%;right:auto;width:min(720px,calc(100% - 40px));transform:translateX(-50%)}
+}
+
+
+/* KICKOFF STADIUM HERO V1 */
+.home-hero{
+ position:relative;
+ min-height:235px;
+ aspect-ratio:1.55;
+ max-height:310px;
+ padding:22px 18px;
+ border-radius:24px;
+ border:1px solid #d5a45b80;
+ background:
+  radial-gradient(ellipse at 78% 12%,#fff4c044 0%,transparent 24%),
+  radial-gradient(ellipse at 85% 55%,#a72e45 0%,transparent 48%),
+  linear-gradient(115deg,#070a12 0%,#171522 48%,#421c30 100%);
+ box-shadow:0 20px 45px #000b,inset 0 1px #ffffff25;
+}
+.home-hero:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:0;
+ border-radius:inherit;
+ background:
+  linear-gradient(90deg,#080a12f5 0%,#080a12d9 43%,#080a1230 100%),
+  repeating-linear-gradient(0deg,transparent 0 22px,#ffffff0a 23px 24px),
+  linear-gradient(155deg,transparent 58%,#e7b85b18 59%,transparent 60%);
+}
+.home-hero:after{
+ content:"JUDE\A BELLINGHAM";
+ white-space:pre;
+ position:absolute;
+ z-index:1;
+ right:3%;
+ bottom:9%;
+ font-size:clamp(28px,8vw,57px);
+ line-height:.9;
+ font-weight:1000;
+ font-style:italic;
+ letter-spacing:-2px;
+ text-align:right;
+ color:#ffffff20;
+ text-shadow:0 0 30px #f4c76b25;
+ animation:nameGlow 4s ease-in-out infinite alternate;
+}
+.home-hero>*{
+ position:relative;
+ z-index:2;
+}
+.home-hero h1{max-width:62%;font-size:clamp(20px,5vw,29px)}
+.home-hero p{max-width:58%;line-height:2}
+.home-hero .hero-kicker{color:#ffe09a;letter-spacing:1.4px}
+.home-hero .hero-action{
+ border:1px solid #ffe09a80;
+ background:linear-gradient(135deg,#f3cf7a,#a96b2c);
+ color:#171019;
+ font-weight:900;
+ box-shadow:0 7px 22px #d89c3940;
+}
+.home-topline{margin-bottom:13px}
+.home-topline strong{letter-spacing:1px}
+.home-stats .stat,.quick{
+ border-color:#c49b5630;
+}
+@media(max-width:380px){
+ .home-hero{min-height:215px;padding:17px 14px}
+ .home-hero h1{max-width:68%}
+ .home-hero p{max-width:65%}
+}
+
+
+
+/* PLAYER SLIDESHOW - CSS ONLY */
+.home-hero:after{content:none!important}
+.home-hero .hero-player-slideshow{
+ position:absolute;inset:0;z-index:0;overflow:hidden;
+ border-radius:inherit;pointer-events:none;
+}
+.home-hero .hero-player-slide{
+ position:absolute;top:0;right:0;width:59%;height:100%;
+ object-fit:cover;object-position:center 25%;
+ opacity:0;animation:heroPlayerCycle 15s infinite;
+}
+.home-hero .hero-player-slide:nth-child(1){animation-delay:0s}
+.home-hero .hero-player-slide:nth-child(2){animation-delay:3s}
+.home-hero .hero-player-slide:nth-child(3){animation-delay:6s}
+.home-hero .hero-player-slide:nth-child(4){animation-delay:9s}
+.home-hero .hero-player-slide:nth-child(5){animation-delay:12s}
+@keyframes heroPlayerCycle{
+ 0%,3%{opacity:0}
+ 6%,17%{opacity:1}
+ 20%,100%{opacity:0}
+}
+.home-hero:before{
+ z-index:1;
+ background:linear-gradient(90deg,#080a12 0%,#080a12ed 34%,#080a1280 58%,#080a1210 100%),linear-gradient(0deg,#080a1260,transparent 55%);
+}
+.home-hero>*:not(.hero-player-slideshow){position:relative;z-index:2}
+.home-hero h1,.home-hero p{max-width:62%}
+@media(max-width:380px){
+ .home-hero .hero-player-slide{width:62%;object-position:center}
+ .home-hero h1{max-width:68%}
+ .home-hero p{max-width:65%}
+}
+
+/* KICKOFF PREMIUM GAME CARDS V1 */
+.quick-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ margin:16px 0 20px;
+}
+.quick{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ justify-content:center;
+ min-height:125px;
+ padding:15px;
+ text-align:right;
+ border:1px solid #d5ad6538;
+ border-radius:19px;
+ background:
+  radial-gradient(circle at 90% 15%,#d7a64c24,transparent 42%),
+  linear-gradient(145deg,#222637,#101521 75%);
+ box-shadow:0 12px 25px #0007,inset 0 1px #ffffff12;
+ transition:transform .2s ease,border-color .2s ease,filter .2s ease;
+}
+.quick:nth-child(2n){
+ background:
+  radial-gradient(circle at 90% 15%,#e7435b30,transparent 45%),
+  linear-gradient(145deg,#30212e,#111521 75%);
+ border-color:#e45a6545;
+}
+.quick:before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ width:100px;height:100px;
+ right:-28px;bottom:-48px;
+ border:1px solid #ffffff12;
+ border-radius:50%;
+ box-shadow:0 0 0 13px #ffffff06,0 0 0 27px #ffffff04;
+}
+.quick:after{
+ content:"";
+ position:absolute;
+ top:0;right:13px;
+ width:35px;height:3px;
+ border-radius:0 0 5px 5px;
+ background:linear-gradient(90deg,#f6d88c,#c78b38);
+ box-shadow:0 0 14px #f4c76b80;
+}
+.quick span{
+ display:grid;
+ place-items:center;
+ width:43px;height:43px;
+ margin-bottom:8px;
+ border:1px solid #f5d58b35;
+ border-radius:14px;
+ background:linear-gradient(145deg,#ffffff18,#ffffff05);
+ font-size:25px;
+ filter:drop-shadow(0 4px 8px #0008);
+}
+.quick b{
+ font-size:13px;
+ margin:2px 0 4px;
+ color:#fff1d2;
+}
+.quick small{
+ color:#aeb8c9;
+ font-size:10px;
+}
+.quick:active{
+ transform:scale(.96);
+ filter:brightness(1.2);
+}
+@media(min-width:650px){
+ .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ .quick{transition:none}
+}
+
+
+/* KICKOFF HOME CARD PHOTOS V1 */
+.quick-grid .quick:nth-child(1){
+ background-image:linear-gradient(90deg,rgba(5,8,15,.92),rgba(5,8,15,.48)),url('assets/home_cards/team.jpg');
+ background-size:cover;background-position:center;
+}
+.quick-grid .quick:nth-child(2){
+ background-image:linear-gradient(90deg,rgba(5,8,15,.92),rgba(5,8,15,.42)),url('assets/home_cards/shop.jpg');
+ background-size:cover;background-position:center;
+}
+.quick-grid .quick:nth-child(3){
+ background-image:linear-gradient(90deg,rgba(5,8,15,.92),rgba(5,8,15,.42)),url('assets/home_cards/training.jpg');
+ background-size:cover;background-position:center;
+}
+.quick-grid .quick:nth-child(4){
+ background-image:linear-gradient(90deg,rgba(5,8,15,.92),rgba(5,8,15,.42)),url('assets/home_cards/league.jpg');
+ background-size:cover;background-position:center;
+}
+.quick-grid .quick:nth-child(5){
+ background-image:linear-gradient(90deg,rgba(5,8,15,.92),rgba(5,8,15,.42)),url('assets/home_cards/penalty.jpg');
+ background-size:cover;background-position:center;
+}
+
+
+/* FC MOBILE STYLE TEAM PITCH */
+.pitch-wrap{padding:5px 0 12px}
+.pitch{
+ position:relative;width:100%;height:455px;overflow:hidden;border-radius:16px;
+ background:repeating-linear-gradient(0deg,#176b43 0px,#176b43 55px,#19764a 55px,#19764a 110px);
+ border:2px solid #65b987;
+ box-shadow:inset 0 0 25px #001c10aa;
+}
+.pitch:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff9c;border-radius:3px;pointer-events:none}
+.pitch-line{position:absolute;left:8px;right:8px;top:50%;height:1px;background:#ffffff9c}
+.pitch-circle{position:absolute;left:50%;top:50%;width:92px;height:92px;border:1px solid #ffffff9c;border-radius:50%;transform:translate(-50%,-50%)}
+.pitch-box{position:absolute;left:25%;width:50%;height:67px;border:1px solid #ffffff9c}
+.pitch-box.top-box{top:8px;border-top:0}
+.pitch-box.bottom-box{bottom:8px;border-bottom:0}
+.pitch-goal{position:absolute;left:39%;width:22%;height:9px;border:1px solid #ffffffa8}
+.pitch-goal.top-goal{top:8px;border-top:0}
+.pitch-goal.bottom-goal{bottom:8px;border-bottom:0}
+.pitch-player{
+ position:absolute;z-index:2;width:70px;min-height:91px;
+ transform:translate(-50%,-50%);display:flex;flex-direction:column;
+ align-items:center;gap:3px;text-align:center;
+}
+.pitch-player img{
+ width:49px;height:49px;object-fit:cover;border-radius:11px;
+ border:2px solid #f5d477;background:#202b35;
+ box-shadow:0 3px 9px #0009;
+}
+.pitch-player .pitch-rating{
+ position:absolute;top:-7px;right:4px;min-width:23px;padding:3px 4px;
+ border-radius:6px;background:#f4c95f;color:#251b08;
+ font-size:10px;font-weight:1000;border:1px solid #fff3;
+}
+.pitch-player .pitch-name{
+ max-width:76px;padding:3px 5px;border-radius:5px;
+ background:#101923eF;color:#fff;font-size:9px;font-weight:900;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pitch-player .pitch-position{
+ color:#fff;background:#123c2d;padding:2px 6px;border-radius:5px;
+ font-size:8px;font-weight:bold;
+}
+.pitch-loading{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:12px}
+.pitch-legend{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;padding:0 3px}
+.reserve-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.reserve-player{
+ display:flex;align-items:center;gap:9px;min-width:0;
+ padding:8px;background:#ffffff08;border:1px solid var(--border);border-radius:12px;
+}
+.reserve-player img{
+ width:43px;height:43px;object-fit:cover;border-radius:9px;
+ background:#273244;border:1px solid #ffffff25;flex-shrink:0;
+}
+.reserve-info{min-width:0;flex:1}
+.reserve-info b{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reserve-info small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.reserve-rating{color:var(--gold);font-size:11px;font-weight:900;flex-shrink:0}
+@media(max-width:370px){
+ .pitch{height:420px}
+ .pitch-player{width:62px}
+ .pitch-player img{width:43px;height:43px}
+ .pitch-player .pitch-name{max-width:65px;font-size:8px}
+ .reserve-grid{grid-template-columns:1fr}
+}
+
+
+/* KICKOFF ELITE STADIUM V2 */
+.pitch-wrap {
+  padding: 12px 0 16px;
+  perspective: 900px;
+}
+.pitch {
+  isolation: isolate;
+  height: 510px;
+  overflow: hidden;
+  border: 2px solid #8ce9b2;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 48%, #39a66a44, transparent 70%),
+    repeating-linear-gradient(90deg, #176b40 0 12.5%, #1b7949 12.5% 25%);
+  box-shadow:
+    0 0 0 3px #ffffff0a,
+    0 12px 35px #0009,
+    inset 0 0 45px #001b10aa;
+  transform: rotateX(2deg);
+}
+.pitch::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  border: 10px solid #ffffff08;
+  background:
+    radial-gradient(ellipse at 0% 0%, #d8fff044, transparent 36%),
+    radial-gradient(ellipse at 100% 0%, #d8fff033, transparent 36%),
+    linear-gradient(180deg, transparent 65%, #001b1255);
+  animation: stadiumGlow 6s ease-in-out infinite alternate;
+}
+.pitch::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+  background: repeating-linear-gradient(
+    0deg, transparent 0 49px, #d9ffe0 50px, transparent 52px
+  );
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+.pitch-line, .pitch-circle, .pitch-box, .pitch-goal {
+  z-index: 1;
+  border-color: #e5ffe4b8;
+  box-shadow: 0 0 7px #d7ffe355;
+}
+.pitch-line {
+  height: 2px;
+}
+.pitch-circle {
+  width: 105px;
+  height: 105px;
+  box-shadow: 0 0 18px #d7ffe322, inset 0 0 18px #d7ffe311;
+}
+.pitch-box {
+  height: 78px;
+}
+.pitch-player {
+  z-index: 3;
+  width: 76px;
+  min-height: 105px;
+  gap: 4px;
+  cursor: pointer;
+  animation: playerEntrance .75s cubic-bezier(.18,.8,.25,1) both;
+  filter: drop-shadow(0 5px 5px #00180c99);
+  transition: filter .25s, transform .25s;
+}
+.pitch-player:nth-of-type(7) { animation-delay: .05s; }
+.pitch-player:nth-of-type(8) { animation-delay: .10s; }
+.pitch-player:nth-of-type(9) { animation-delay: .15s; }
+.pitch-player:nth-of-type(10) { animation-delay: .20s; }
+.pitch-player:nth-of-type(11) { animation-delay: .25s; }
+.pitch-player:nth-of-type(12) { animation-delay: .30s; }
+.pitch-player:nth-of-type(13) { animation-delay: .35s; }
+.pitch-player:nth-of-type(14) { animation-delay: .40s; }
+.pitch-player:nth-of-type(15) { animation-delay: .45s; }
+.pitch-player:nth-of-type(16) { animation-delay: .50s; }
+.pitch-player:nth-of-type(17) { animation-delay: .55s; }
+
+.pitch-player img {
+  width: 53px;
+  height: 53px;
+  border: 2px solid #ffe18a;
+  border-radius: 14px;
+  background: linear-gradient(145deg,#334b3c,#101b18);
+  box-shadow:
+    0 0 0 3px #f4cb5c26,
+    0 0 17px #f5ce5b55,
+    0 5px 12px #000b;
+  transition: transform .25s, box-shadow .25s;
+}
+.pitch-player:hover img,
+.pitch-player:focus img {
+  transform: scale(1.12) translateY(-3px);
+  box-shadow: 0 0 0 3px #ffe18a66, 0 0 24px #ffdb66aa;
+}
+.pitch-player .pitch-rating {
+  top: -8px;
+  right: 2px;
+  min-width: 27px;
+  padding: 4px 5px;
+  border: 1px solid #fff3bd;
+  border-radius: 8px;
+  background: linear-gradient(145deg,#fff0a5,#d99b25);
+  box-shadow: 0 2px 9px #0009, 0 0 12px #f8cf5b66;
+  font-size: 11px;
+}
+.pitch-player .pitch-name {
+  max-width: 78px;
+  padding: 4px 7px;
+  border: 1px solid #ffffff22;
+  border-radius: 7px;
+  background: linear-gradient(110deg,#101923f5,#263b31f2);
+  box-shadow: 0 3px 8px #0008;
+  font-size: 9px;
+}
+.pitch-player .pitch-position {
+  padding: 3px 7px;
+  border: 1px solid #b5f2ce55;
+  border-radius: 6px;
+  background: linear-gradient(135deg,#0b3527,#176746);
+  box-shadow: 0 2px 7px #0007;
+  font-size: 8px;
+}
+.pitch-legend {
+  padding: 10px 5px 2px;
+  font-weight: 800;
+}
+.reserve-grid {
+  gap: 10px;
+}
+.reserve-player {
+  position: relative;
+  overflow: hidden;
+  min-height: 67px;
+  padding: 9px;
+  border: 1px solid #d5bd7133;
+  border-radius: 14px;
+  background: linear-gradient(120deg,#ffffff0d,#ffffff03);
+  box-shadow: 0 5px 14px #0002;
+  transition: transform .2s, border-color .2s, background .2s;
+  animation: reserveEntrance .5s ease both;
+}
+.reserve-player:active {
+  transform: scale(.97);
+  border-color: #f1ce70aa;
+  background: #eac45b12;
+}
+.reserve-player img {
+  width: 48px;
+  height: 48px;
+  border: 2px solid #d9bd6a88;
+  border-radius: 12px;
+  box-shadow: 0 2px 9px #0006;
+}
+.reserve-rating {
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: #f1ce7020;
+  color: #ffdb79;
+}
+@keyframes playerEntrance {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 24px)) scale(.72); }
+  to { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+@keyframes reserveEntrance {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes stadiumGlow {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+@media (max-width: 390px) {
+  .pitch { height: 470px; }
+  .pitch-player { width: 65px; }
+  .pitch-player img { width: 46px; height: 46px; }
+  .pitch-player .pitch-name { max-width: 66px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pitch, .pitch::before, .pitch-player, .reserve-player {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* KICKOFF HOME STADIUM BACKGROUND V1 */
+#page-home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 10px;
+  margin: -10px -10px 0;
+  border-radius: 22px;
+}
+
+#page-home::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 12% 8%, #d7edff30 0%, transparent 25%),
+    radial-gradient(ellipse at 88% 8%, #f6d17b35 0%, transparent 27%),
+    radial-gradient(ellipse at 50% 38%, #176b4560 0%, transparent 55%),
+    linear-gradient(180deg, #101c2c 0%, #102d2b 38%, #09151b 100%);
+  background-size: 160% 160%;
+  animation: homeStadiumDrift 18s ease-in-out infinite alternate;
+}
+
+#page-home::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  opacity: .48;
+  background:
+    radial-gradient(ellipse at 8% 5%, #ffffffa8 0%, #ffffff20 2%, transparent 15%),
+    radial-gradient(ellipse at 92% 5%, #ffffffa8 0%, #ffffff20 2%, transparent 15%),
+    linear-gradient(115deg, transparent 8%, #d9edff0b 22%, transparent 36%),
+    linear-gradient(245deg, transparent 8%, #ffe6a00c 22%, transparent 36%),
+    repeating-linear-gradient(0deg, transparent 0 69px, #ffffff08 70px 71px);
+  animation: homeStadiumLights 7s ease-in-out infinite alternate;
+}
+
+@keyframes homeStadiumDrift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 70%; }
+}
+
+@keyframes homeStadiumLights {
+  0% { opacity: .25; }
+  50% { opacity: .55; }
+  100% { opacity: .38; }
+}
+
+#page-home .home-topline,
+#page-home .home-hero,
+#page-home .home-stats,
+#page-home .section-title,
+#page-home .quick-grid,
+#page-home > .card {
+  position: relative;
+  z-index: 1;
+}
+
+#page-home .home-stats .stat,
+#page-home .quick,
+#page-home > .card {
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-home::before,
+  #page-home::after {
+    animation: none;
+  }
+}
+
+
+/* KICKOFF SEVEN LEGENDS SHOP */
+.shop-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ margin-top:16px;
+}
+.shop-card{
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ padding:10px;
+ border:1px solid #ffffff20;
+ border-radius:16px;
+ background:linear-gradient(160deg,#1b2b3b,#101923);
+ box-shadow:0 7px 18px #0005;
+ overflow:hidden;
+}
+.shop-player-image{
+ display:block;
+ width:100%;
+ aspect-ratio:3/4;
+ object-fit:cover;
+ object-position:top center;
+ border-radius:11px;
+ background:#0b1118;
+}
+.shop-player-info{
+ min-width:0;
+ text-align:center;
+}
+.shop-player-name{
+ display:block;
+ font-size:13px;
+ line-height:1.7;
+ min-height:42px;
+}
+.shop-player-meta,.shop-player-age{
+ display:block;
+ color:var(--muted,#aab5c2);
+ font-size:10px;
+ line-height:1.8;
+}
+.shop-player-price{
+ margin-top:auto;
+ text-align:center;
+ color:var(--gold,#f5c45e);
+ font-weight:800;
+ font-size:13px;
+ padding:7px 3px;
+ border-top:1px solid #ffffff18;
+}
+.shop-card button{
+ width:100%;
+ min-height:38px;
+ margin-top:2px;
+}
+@media(min-width:650px){
+ .shop-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+}
+@media(min-width:950px){
+ .shop-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+
+/* KICKOFF ARENA - INTRO LOADING */
+#kickoffLoading{
+ position:fixed;inset:0;z-index:99999;display:flex;align-items:center;
+ justify-content:center;overflow:hidden;padding:28px 22px;
+ background:
+  radial-gradient(ellipse at 50% 70%,#25452d 0%,#101d20 32%,transparent 65%),
+  linear-gradient(180deg,#080d19 0%,#111b2b 48%,#080d13 100%);
+ color:#fff;opacity:1;visibility:visible;
+ transition:opacity .65s ease,visibility .65s ease;
+}
+#kickoffLoading.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#kickoffLoading .loading-stadium{
+ position:absolute;inset:0;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 50% 100%,#4b8a4c55 0%,transparent 52%),
+  repeating-linear-gradient(90deg,transparent 0 34px,#ffffff08 35px 36px);
+}
+#kickoffLoading .loading-stadium:before{
+ content:"";position:absolute;left:-20%;right:-20%;bottom:-27%;
+ height:67%;border:2px solid #d5f3d522;border-radius:50% 50% 0 0;
+ background:repeating-linear-gradient(0deg,#245b3a22 0 28px,#80bd6b0b 29px 56px);
+ box-shadow:0 -20px 70px #55b86a18;
+}
+#kickoffLoading .loading-stadium:after{
+ content:"";position:absolute;left:50%;bottom:-20%;width:min(82vw,440px);
+ aspect-ratio:1;transform:translateX(-50%);
+ border:2px solid #d8f6df25;border-radius:50%;
+}
+#kickoffLoading .loading-light{
+ position:absolute;top:8%;width:42vw;height:42vw;max-width:260px;max-height:260px;
+ border-radius:50%;filter:blur(35px);opacity:.28;
+ background:#d8eaff;animation:loadingGlow 3s ease-in-out infinite alternate;
+}
+#kickoffLoading .light-left{left:-15%}
+#kickoffLoading .light-right{right:-15%;animation-delay:1.2s}
+#kickoffLoading .loading-content{
+ position:relative;z-index:2;width:min(100%,390px);text-align:center;
+ display:flex;flex-direction:column;align-items:center;
+}
+#kickoffLoading .loading-ball{
+ width:92px;height:92px;border-radius:50%;display:grid;place-items:center;
+ font-size:62px;line-height:1;
+ filter:drop-shadow(0 12px 20px #0009);
+ animation:loadingBall 2.2s ease-in-out infinite;
+}
+#kickoffLoading .loading-eyebrow{
+ margin-top:25px;font-size:9px;letter-spacing:5px;color:#c5d1df;font-weight:bold;
+}
+#kickoffLoading .loading-brand{
+ direction:ltr;font-size:clamp(34px,10vw,49px);font-weight:1000;
+ letter-spacing:-2px;margin-top:8px;line-height:1.1;
+ text-shadow:0 5px 25px #0009;
+}
+#kickoffLoading .loading-brand span{
+ color:#f5ca68;text-shadow:0 0 24px #f5ca6844;
+}
+#kickoffLoading .loading-subtitle{
+ margin-top:15px;font-size:12px;color:#d4dce6;letter-spacing:.2px;
+}
+#kickoffLoading .loading-progress{
+ width:min(78%,270px);height:5px;margin-top:35px;
+ background:#ffffff20;border-radius:20px;overflow:hidden;
+ box-shadow:0 0 15px #0008;
+}
+#kickoffLoading .loading-progress i{
+ display:block;width:35%;height:100%;border-radius:20px;
+ background:linear-gradient(90deg,#bd8735,#ffe59a,#f3bd4d);
+ box-shadow:0 0 14px #f5ca68aa;
+ animation:loadingProgress 2.5s ease-in-out infinite;
+}
+#kickoffLoading .loading-caption{
+ margin-top:13px;font-size:10px;color:#aab8c9;
+ animation:loadingPulse 1.5s ease-in-out infinite;
+}
+#kickoffLoading .loading-season{
+ position:absolute;z-index:2;bottom:calc(22px + env(safe-area-inset-bottom));
+ font-size:9px;letter-spacing:3px;color:#ffffff70;
+}
+@keyframes loadingBall{
+ 0%,100%{transform:translateY(0) rotate(-18deg)}
+ 50%{transform:translateY(-15px) rotate(18deg)}
+}
+@keyframes loadingGlow{from{opacity:.15;transform:scale(.8)}to{opacity:.42;transform:scale(1.2)}}
+@keyframes loadingProgress{0%{width:8%;transform:translateX(0)}50%{width:78%}100%{width:8%;transform:translateX(0)}}
+@keyframes loadingPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ #kickoffLoading *,#kickoffLoading *:before,#kickoffLoading *:after{animation:none!important}
+}
+
+
+.club-selection-overlay{
+ position:fixed;inset:0;z-index:1000;display:none;align-items:center;
+ justify-content:center;padding:18px;background:rgba(5,8,15,.97);
+ overflow-y:auto;backdrop-filter:blur(15px)
+}
+.club-selection-panel{
+ width:100%;max-width:620px;max-height:92vh;overflow-y:auto;
+ padding:20px;border:1px solid #66513a;border-radius:22px;
+ background:linear-gradient(145deg,#202638,#101522);
+ box-shadow:0 20px 70px #000b
+}
+.club-selection-title{text-align:center;font-size:21px;font-weight:900;color:#f3c65e;margin:5px 0 8px}
+.club-selection-sub{text-align:center;color:#aeb8c9;font-size:12px;line-height:2;margin-bottom:16px}
+.club-selection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.club-choice{
+ min-height:62px;padding:10px 8px;text-align:center;
+ background:linear-gradient(145deg,#26354a,#192333);
+ border:1px solid #43536b;color:#f7f8fc;line-height:1.7
+}
+.club-choice small{display:block;font-size:10px;color:#aeb8c9}
+.club-choice.busy{background:#24252c;border-color:#393b43;color:#858b97}
+.club-choice.busy small{color:#e27b83}
+.club-selection-note{text-align:center;font-size:11px;color:#f3c65e;line-height:2;margin-top:14px}
+@media(min-width:520px){.club-selection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* KICKOFF PREMIUM VISUAL LAYER */
+:root {
+  --gold: #ffd875;
+  --gold-soft: #ffe9a8;
+  --glass: rgba(21, 29, 43, .82);
+  --line-glow: rgba(255, 215, 117, .22);
+}
+html { scroll-behavior: smooth; }
+body { padding-bottom: calc(94px + env(safe-area-inset-bottom)); }
+header {
+  flex-wrap: wrap;
+  gap: 9px;
+  border-color: rgba(255,255,255,.13);
+  background: linear-gradient(125deg,rgba(27,36,53,.96),rgba(12,18,29,.94));
+  box-shadow: 0 12px 30px #0005, inset 0 1px #ffffff18;
+}
+header h2 { text-shadow: 0 0 18px #f4c85a35; }
+.sound-toggle {
+  border-color: #ffffff20;
+  background: linear-gradient(145deg,#34445b,#202b3b);
+  transition: .2s ease;
+}
+.coins,.crystals {
+  border-color: #ffffff24;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.coins:active,.crystals:active { transform: scale(.95); }
+#status {
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px #ffffff08;
+}
+.card {
+  border-color: rgba(255,255,255,.13);
+  background: linear-gradient(145deg,rgba(29,40,58,.96),rgba(13,20,32,.98));
+  box-shadow: 0 13px 30px #0004, inset 0 1px #ffffff0b;
+}
+.card h3 { color: #fff0c8; }
+.section-title {
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.section-title h3 { text-shadow: 0 2px 12px #0005; }
+.badge,.tag {
+  border: 1px solid #ffd87530;
+  background: linear-gradient(135deg,#594323,#302719);
+  color: #ffe19a;
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button:focus-visible,input:focus-visible,select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+input:focus,select:focus {
+  border-color: #e9bd5c;
+  box-shadow: 0 0 0 3px #f5ca681c;
+}
+.quick {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 94px;
+  border-color: #ffffff20;
+  background: linear-gradient(145deg,#29364a,#151d2b 75%);
+  box-shadow: 0 9px 22px #0004, inset 0 1px #ffffff12;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.quick:nth-child(odd) { background: linear-gradient(145deg,#303044,#171c2b 78%); }
+.quick span {
+  filter: drop-shadow(0 0 9px #ffd87555);
+  transition: transform .25s ease;
+}
+.quick b { color: #fff0d0; }
+.quick small { color: #b7c1d0; }
+.quick:active { transform: scale(.96); border-color: #ffd87588; }
+.home-stats .stat {
+  border-color: #ffffff20;
+  box-shadow: inset 0 1px #ffffff0c, 0 8px 20px #0003;
+}
+.home-stats .value { text-shadow: 0 0 18px #ffd87540; }
+.home-topline {
+  letter-spacing: .2px;
+  opacity: .95;
+}
+.home-hero {
+  border-color: #e6bd685c;
+  box-shadow: 0 16px 38px #0007, inset 0 1px #ffffff25;
+}
+.home-hero .hero-action {
+  box-shadow: 0 7px 22px #dcae4b40, inset 0 1px #ffffff80;
+}
+.page.active > .card,
+.page.active > .home-stats,
+.page.active > .quick-grid {
+  animation: kickoffContentIn .48s cubic-bezier(.2,.8,.2,1) both;
+}
+.page.active > .card:nth-of-type(2) { animation-delay: .06s; }
+.page.active > .card:nth-of-type(3) { animation-delay: .11s; }
+.quick-grid .quick { animation: kickoffTileIn .48s ease both; }
+.quick-grid .quick:nth-child(2) { animation-delay: .04s; }
+.quick-grid .quick:nth-child(3) { animation-delay: .08s; }
+.quick-grid .quick:nth-child(4) { animation-delay: .12s; }
+.quick-grid .quick:nth-child(5) { animation-delay: .16s; }
+.quick-grid .quick:nth-child(6) { animation-delay: .20s; }
+
+@keyframes kickoffContentIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes kickoffTileIn {
+  from { opacity: 0; transform: translateY(13px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Floating game navigation */
+nav {
+  border: 1px solid #ffffff20;
+  border-bottom: 0;
+  background: linear-gradient(180deg,rgba(26,34,49,.97),rgba(9,14,23,.99));
+  box-shadow: 0 -12px 35px #0006, inset 0 1px #ffffff12;
+  padding-top: 9px;
+  backdrop-filter: blur(22px) saturate(145%);
+}
+nav button {
+  position: relative;
+  min-height: 48px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #9aa8ba;
+  font-size: 9px;
+  line-height: 1.9;
+  transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+nav button.active {
+  color: #ffe19a;
+  border-color: #ffd87538;
+  background: linear-gradient(145deg,#51402b80,#302532a8);
+  box-shadow: inset 0 1px #ffffff18, 0 0 18px #ffd87512;
+  text-shadow: 0 0 12px #ffd87555;
+}
+nav button.active:before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 30%;
+  right: 30%;
+  height: 2px;
+  border-radius: 5px;
+  background: linear-gradient(90deg,transparent,#ffdf8a,transparent);
+  box-shadow: 0 0 9px #ffd875;
+}
+nav button:active { transform: scale(.92); }
+
+/* Tables and player lists */
+table { border-radius: 12px; overflow: hidden; }
+th { background: #d5a94b12; color: #ffdc8c; }
+tr:nth-child(even):not(.mine) { background: #ffffff05; }
+.player,.item,.match,.market-row {
+  border-bottom-color: #ffffff12;
+}
+.club-selection-panel {
+  border-color: #ffd87566;
+  box-shadow: 0 25px 90px #000d, 0 0 35px #ffd87512;
+}
+.club-choice {
+  border-radius: 13px;
+  transition: transform .18s ease, border-color .18s ease;
+}
+.club-choice:active { transform: scale(.97); }
+
+/* Loading screen polish */
+#kickoffLoading .loading-brand {
+  text-shadow: 0 5px 28px #000b, 0 0 35px #f5ca6820;
+}
+#kickoffLoading .loading-progress {
+  height: 6px;
+  border: 1px solid #ffffff20;
+}
+#kickoffLoading .loading-ball {
+  filter: drop-shadow(0 0 22px #f5ca6855);
+}
+
+@media (hover:hover) {
+  .card:hover {
+    border-color: #ffffff28;
+    box-shadow: 0 16px 34px #0006, inset 0 1px #ffffff12;
+  }
+  .quick:hover {
+    transform: translateY(-3px);
+    border-color: #ffd87570;
+    box-shadow: 0 13px 26px #0006, 0 0 18px #ffd8750c;
+  }
+  .quick:hover span { transform: translateY(-2px) scale(1.08); }
+}
+@media (max-width:390px) {
+  header { gap: 6px; padding: 9px; }
+  header h2 { font-size: 14px; }
+  .sound-toggle { padding: 7px 8px; font-size: 9px; }
+  .coins,.crystals { padding: 8px 7px; font-size: 10px; }
+  nav { gap: 1px; padding-left: 2px; padding-right: 2px; }
+  nav button { font-size: 8px; padding-left: 0; padding-right: 0; }
+}
+@media (min-width:650px) {
+  body { max-width: 1000px; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page.active > .card,
+  .page.active > .home-stats,
+  .page.active > .quick-grid,
+  .quick-grid .quick {
+    animation: none !important;
+  }
+  .quick,.card,button,nav button { transition: none !important; }
+}
+
+
+/* MARKET PLAYER PHOTO CARDS */
+.market-player-visual{
+ width:66px;height:78px;flex:0 0 66px;overflow:hidden;
+ border-radius:13px;background:linear-gradient(145deg,#253653,#101827);
+ border:1px solid rgba(255,255,255,.12);
+ display:flex;align-items:center;justify-content:center
+}
+.market-player-visual img{
+ width:100%;height:100%;object-fit:cover;object-position:top center;display:block
+}
+.market-player-placeholder{font-size:30px}
+.market-row{align-items:center;gap:12px}
+.market-info{flex:1;min-width:0}
+.market-own-caption{font-size:11px;color:var(--muted);margin:12px 0 8px}
+.market-own-grid{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+ gap:9px;margin-top:8px
+}
+.market-own-card{
+ min-width:0;padding:9px;border:1px solid var(--border);
+ border-radius:14px;background:rgba(255,255,255,.035);
+ display:flex;flex-direction:column;align-items:center;gap:7px;
+ cursor:pointer;transition:border-color .2s,transform .2s,background .2s
+}
+.market-own-card:active{transform:scale(.98)}
+.market-own-card.selected{
+ border-color:var(--gold);background:rgba(255,190,70,.09)
+}
+.market-own-card .market-player-visual{
+ width:100%;height:112px;flex:auto;border-radius:10px
+}
+.market-own-info{text-align:center;min-width:0;width:100%}
+.market-own-info b{display:block;font-size:12px;overflow-wrap:anywhere}
+.market-own-info span{
+ display:block;font-size:10px;color:var(--muted);margin-top:4px
+}
+.market-own-card button{width:100%;font-size:11px;padding:7px}
+@media(max-width:420px){
+ .market-player-visual{width:56px;height:68px;flex-basis:56px}
+ .market-row{gap:8px}
+ .market-actions button{padding:7px 8px}
+}
+
 </style>
 </head>
 <body>
+
+<div id="kickoffLoading" role="status" aria-label="در حال بارگذاری KICKOFF ARENA">
+ <div class="loading-stadium"></div>
+ <div class="loading-light light-left"></div>
+ <div class="loading-light light-right"></div>
+ <div class="loading-content">
+  <div class="loading-ball">⚽</div>
+  <div class="loading-eyebrow">THE ULTIMATE FOOTBALL EXPERIENCE</div>
+  <div class="loading-brand">KICKOFF <span>ARENA</span></div>
+  <div class="loading-subtitle">مسیر قهرمانی از اینجا شروع می‌شود</div>
+  <div class="loading-progress"><i></i></div>
+  <div class="loading-caption">در حال آماده‌سازی زمین بازی...</div>
+ </div>
+ <div class="loading-season">SEASON 2026 · GAME ON</div>
+</div>
+
 <header>
 <h2 id="clubName">⚽ باشگاه من</h2>
+<button id="musicToggle" class="sound-toggle" type="button" onclick="toggleKickoffMusic()">🎵 موزیک</button>
+<button id="soundToggle" class="sound-toggle" type="button" onclick="toggleKickoffSfx()">🔊 افکت</button>
 <div class="wallet">
 <div class="coins" onclick="navigate('home')">🪙 <span id="coins">---</span></div>
 <div class="crystals" onclick="navigate('home')">💎 <span id="crystals">---</span></div>
@@ -75,45 +1313,88 @@ input,select{width:100%;background:var(--soft);color:var(--text);border:1px soli
 </header>
 <div id="status">در حال اتصال به سرور...</div>
 
-<main>
-<section id="page-home" class="page active">
-<div class="hero">
- <div class="hero-kicker">KICKOFF • FOOTBALL MANAGER</div>
- <h1>فرمانده باشگاه خودت باش</h1>
- <p>ترکیب بساز، ستاره جذب کن، تمرین بده و برای قهرمانی بجنگ.</p>
- <button class="gold hero-action" onclick="navigate('team')">مدیریت باشگاه ←</button>
+<div id="clubSelectionOverlay" class="club-selection-overlay">
+ <div class="club-selection-panel">
+  <div class="club-selection-title">🏟️ انتخاب باشگاه</div>
+  <div class="club-selection-sub">
+   برای شروع بازی، یکی از ۲۰ باشگاه را انتخاب کن.<br>
+   هر باشگاه فقط یک مالک دارد و انتخاب پس از ثبت قابل تغییر نیست.
+  </div>
+  <div id="clubSelectionMessage" class="empty">در حال دریافت فهرست باشگاه‌ها...</div>
+  <div id="clubSelectionGrid" class="club-selection-grid"></div>
+  <div class="club-selection-note">🎁 پس از انتخاب، ۱۰۰۰ سکه هدیه شروع دریافت می‌کنی.</div>
+ </div>
 </div>
 
-<div class="stats">
-<div class="stat"><div class="muted">قدرت تیم</div><div class="value" id="teamPower">---</div></div>
-<div class="stat"><div class="muted">تعداد بازیکنان</div><div class="value" id="playerCount">---</div></div>
+
+<main>
+<section id="page-home" class="page active">
+<div class="home-topline"><strong>⚽ KICKOFF ARENA</strong><span>مدیریت باشگاه · فصل جدید</span></div>
+<div class="hero home-hero">
+ <div class="hero-player-slideshow" aria-hidden="true">
+  <img class="hero-player-slide active" src="assets/players/messi.jpg" alt="">
+  <img class="hero-player-slide" src="assets/players/cristiano_ronaldo.jpg" alt="">
+  <img class="hero-player-slide" src="assets/players/maradona.jpg" alt="">
+  <img class="hero-player-slide" src="assets/players/ronaldinho.jpg" alt="">
+  <img class="hero-player-slide" src="assets/players/ronaldo_nazario.jpg" alt="">
+ </div>
+ <div class="hero-kicker">THE NEXT GENERATION • 2026</div>
+ <h1>وقتشه اسطوره باشگاهت بشی</h1>
+ <p>تیمت رو بساز، ستاره‌ها رو جذب کن و برای صدر جدول بجنگ.</p>
+ <button class="gold hero-action" onclick="navigate('team')">ورود به باشگاه ←</button>
+</div>
+<div class="home-stats">
+ <div class="stat"><div class="muted">قدرت تیم</div><div class="value" id="teamPower">---</div></div>
+ <div class="stat"><div class="muted">تعداد بازیکنان</div><div class="value" id="playerCount">---</div></div>
+</div>
+<div class="section-title"><h3>🎮 بخش‌های بازی</h3><span class="badge">GAME MENU</span></div>
+<div class="quick-grid">
+ <button class="quick" onclick="navigate('team')"><span>👥</span><b>ترکیب تیم</b><small>بازیکنان و آرایش</small></button>
+ <button class="quick" onclick="navigate('shop')"><span>🛒</span><b>بازار نقل‌وانتقالات</b><small>جذب ستاره‌های جدید</small></button>
+ <button class="quick" onclick="navigate('training')"><span>🏋️</span><b>مرکز تمرین</b><small>ارتقای قدرت بازیکنان</small></button>
+ <button class="quick" onclick="navigate('league')"><span>🏆</span><b>لیگ قهرمانان</b><small>جدول و مسابقات</small></button>
+ <button class="quick" onclick="navigate('penalty')"><span>🥅</span><b>میدان پنالتی</b><small>دوئل یک‌به‌یک</small></button>
+ <button class="quick" onclick="navigate('wheel')"><span>🎡</span><b>گردونه شانس</b><small>چرخش گردونه</small></button>
+ <button class="quick" onclick="navigate('profile')"><span>👤</span><b>پروفایل بازیکن</b><small>نام کاربری و سطح</small></button>
+ <button class="quick" onclick="navigate('settings')"><span>⚙️</span><b>تنظیمات</b><small>شخصی‌سازی بازی</small></button>
 </div>
 <div class="card">
-<h3>🏟️ اطلاعات باشگاه</h3>
-<p>ترکیب اصلی: <b id="homeFormation">---</b></p>
-<p class="muted">مدیریت باشگاه و بازیکنان از بخش‌های پایین صفحه انجام می‌شود.</p>
-<div class="actions">
-<button onclick="navigate('team')">👥 مدیریت تیم</button>
-<button class="gold" onclick="navigate('shop')">🛒 فروشگاه</button>
-</div>
-</div>
-<div class="card">
-<h3>📌 دسترسی سریع</h3>
-<div class="actions">
-<button class="secondary" onclick="navigate('training')">🏋️ تمرین بازیکنان</button>
-<button class="secondary" onclick="navigate('league')">🏆 جدول لیگ</button>
-</div>
+ <div class="section-title"><h3>🏟️ وضعیت باشگاه</h3><span class="badge">MY CLUB</span></div>
+ <p>ترکیب اصلی: <b id="homeFormation">---</b></p>
+ <p class="muted">همه بخش‌های مدیریت و رقابت از منوی بازی در دسترس هستند.</p>
 </div>
 </section>
 
 <section id="page-team" class="page">
 <div class="card">
-<div class="section-title"><h3>👥 ترکیب تیم</h3><span class="badge" id="teamFormation">---</span></div>
-<div id="lineupList" class="muted">در حال دریافت اطلاعات...</div>
+<div class="section-title">
+<h3>⚽ ترکیب اصلی</h3>
+<span class="badge" id="teamFormation">4-3-3</span>
+</div>
+<div class="pitch-wrap">
+<div class="pitch" id="lineupList">
+<div class="pitch-line halfway"></div>
+<div class="pitch-circle"></div>
+<div class="pitch-box top-box"></div>
+<div class="pitch-box bottom-box"></div>
+<div class="pitch-goal top-goal"></div>
+<div class="pitch-goal bottom-goal"></div>
+<div class="pitch-loading">در حال چیدن ترکیب...</div>
+</div>
+</div>
+<div class="pitch-legend">
+<span>⭐ بازیکنان اصلی</span>
+<span id="startingCount">۱۱ بازیکن</span>
+</div>
 </div>
 <div class="card">
-<h3>⚽ فهرست بازیکنان</h3>
-<div id="teamPlayers" class="muted">در حال دریافت...</div>
+<div class="section-title">
+<h3>🪑 بازیکنان ذخیره</h3>
+<span class="badge" id="reserveCount">۰ نفر</span>
+</div>
+<div id="teamPlayers" class="reserve-grid">
+<div class="empty">در حال دریافت بازیکنان...</div>
+</div>
 </div>
 </section>
 
@@ -123,6 +1404,53 @@ input,select{width:100%;background:var(--soft);color:var(--text);border:1px soli
 <p class="muted">بازیکن موردنظر را انتخاب کن. خرید با سکه‌های کیف پول انجام می‌شود.</p>
 <div id="shopList" class="muted">در حال دریافت فروشگاه...</div>
 </div>
+</section>
+
+<section id="page-market" class="page">
+ <div class="card">
+  <div class="section-title">
+   <h3>🔄 بازار نقل‌وانتقالات</h3>
+   <span class="badge">بازار آزاد</span>
+  </div>
+  <p class="muted">بازیکن بفروش، پیشنهاد بده و ترکیب باشگاهت را تقویت کن.</p>
+  <div id="marketWallet" class="badge">در حال دریافت موجودی...</div>
+ </div>
+
+ <div class="card">
+  <h3>📤 ثبت آگهی فروش</h3>
+  <p class="muted">بازیکنی را انتخاب کن و قیمت پیشنهادی خودت را تعیین کن.</p>
+  <label class="muted" for="marketPlayer">بازیکن</label>
+  <select id="marketPlayer"><option value="">در حال دریافت...</option></select>
+  <label class="muted" for="marketPrice">قیمت فروش به سکه</label>
+  <input id="marketPrice" type="number" min="1" max="1000000000" placeholder="مثلاً ۵۰۰۰">
+  <button class="green" style="width:100%;margin-top:8px" onclick="createMarketListing()">ثبت آگهی فروش</button>
+  <div id="marketOwnPlayers" class="muted"></div>
+ </div>
+
+ <div class="card">
+  <div class="section-title"><h3>🌐 بازیکنان بازار</h3><button class="secondary" onclick="loadMarket()">بروزرسانی</button></div>
+  <div id="marketListings" class="muted">در حال دریافت آگهی‌ها...</div>
+ </div>
+
+ <div class="card">
+  <h3>📋 آگهی‌های من</h3>
+  <div id="myMarketListings" class="muted">در حال دریافت...</div>
+ </div>
+
+ <div class="card">
+  <h3>📨 پیشنهادهای دریافتی</h3>
+  <div id="marketIncoming" class="muted">در حال دریافت...</div>
+ </div>
+
+ <div class="card">
+  <h3>📩 پیشنهادهای ارسالی من</h3>
+  <div id="marketOutgoing" class="muted">در حال دریافت...</div>
+ </div>
+
+ <div class="card">
+  <h3>📜 تاریخچه نقل‌وانتقالات من</h3>
+  <div id="marketHistory" class="muted">در حال دریافت...</div>
+ </div>
 </section>
 
 <section id="page-training" class="page">
@@ -188,6 +1516,163 @@ input,select{width:100%;background:var(--soft);color:var(--text);border:1px soli
  </div>
 </section>
 
+
+<style>
+.wheel-stage{
+    position:relative;
+    width:min(84vw,340px);
+    margin:30px auto;
+    direction:ltr;
+}
+.wheel-disc{
+    position:relative;
+    width:100%;
+    aspect-ratio:1;
+    border-radius:50%;
+    box-sizing:border-box;
+    border:9px solid #d5a63d;
+    background:conic-gradient(
+        #a91526 0deg 45deg,
+        #20212b 45deg 90deg,
+        #b78019 90deg 135deg,
+        #72152b 135deg 180deg,
+        #a91526 180deg 225deg,
+        #20212b 225deg 270deg,
+        #b78019 270deg 315deg,
+        #72152b 315deg 360deg
+    );
+    box-shadow:
+        0 0 0 4px #6b4818,
+        0 0 25px #e6ad3944,
+        inset 0 0 20px #0008;
+    transition:transform 5s cubic-bezier(.12,.65,.12,1);
+    will-change:transform;
+}
+.wheel-label{
+    position:absolute;
+    left:50%;
+    top:50%;
+    font-size:clamp(23px,7vw,34px);
+    line-height:1;
+    text-shadow:0 2px 6px #0009;
+}
+.wheel-pointer{
+    position:absolute;
+    z-index:5;
+    top:-14px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:0;
+    border-left:17px solid transparent;
+    border-right:17px solid transparent;
+    border-top:33px solid #ffdc72;
+    filter:drop-shadow(0 3px 4px #000);
+}
+.wheel-hub{
+    position:absolute;
+    z-index:3;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:radial-gradient(circle,#fff1ad,#d5a63d 55%,#80500d);
+    border:3px solid #ffdd83;
+    box-shadow:0 3px 10px #0009;
+    display:grid;
+    place-items:center;
+    font-size:25px;
+}
+.wheel-action{
+    display:block;
+    width:min(85%,300px);
+    margin:20px auto;
+    padding:14px;
+    border:1px solid #ffdc78;
+    border-radius:15px;
+    background:linear-gradient(135deg,#ffdf83,#b77c16);
+    color:#211500;
+    font-size:19px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.wheel-action:disabled{
+    opacity:.6;
+    cursor:wait;
+}
+#wheelResult{
+    text-align:center;
+    min-height:32px;
+    font-weight:bold;
+    color:#ffda76;
+}
+</style>
+
+<section id="page-wheel" class="page">
+    <h2 style="text-align:center">🎡 گردونه شانس</h2>
+
+    <div class="wheel-stage">
+        <div class="wheel-pointer"></div>
+        <div id="wheelDisc" class="wheel-disc"></div>
+        <div class="wheel-hub">⚽</div>
+    </div>
+
+    <button id="wheelSpinBtn" class="wheel-action"
+        onclick="spinVisualWheel()">🎡 بچرخون</button>
+
+    <div id="wheelResult"></div>
+</section>
+
+<section id="page-profile" class="page">
+<div class="card">
+ <div class="section-title">
+  <h3>👤 پروفایل بازیکن</h3>
+  <span class="badge">PLAYER PROFILE</span>
+ </div>
+ <div style="text-align:center;padding:15px 0">
+  <div style="font-size:58px">⚽</div>
+  <h2 id="profileDisplayName">بازیکن Kickoff</h2>
+  <p class="muted" id="profileBaleUsername">حساب بله: ---</p>
+  <div style="margin:10px auto;padding:10px 16px;background:var(--soft);border-radius:12px;display:inline-block">
+   <span style="color:var(--muted)">نام کاربری اختصاصی:</span>
+   <strong id="profileCustomUsername" dir="ltr">@---</strong>
+  </div>
+  <br>
+  <span class="badge" id="profileClub">بدون باشگاه</span>
+ </div>
+</div>
+
+<div class="card">
+ <div class="section-title">
+  <h3>🏅 سطح بازیکن</h3>
+  <span class="badge" id="profileLevel">LEVEL 1</span>
+ </div>
+ <div style="display:flex;justify-content:space-between;align-items:center">
+  <strong>⭐ تجربه (XP)</strong>
+  <strong id="profileXP" class="coins">۰ / ۵۰۰</strong>
+ </div>
+ <div style="height:12px;background:var(--soft);border-radius:20px;overflow:hidden;margin:12px 0">
+  <div id="profileXPBar" style="height:100%;width:0%;background:linear-gradient(90deg,#b77c23,#f3d17a);border-radius:20px;transition:width .4s"></div>
+ </div>
+ <p class="muted">با فعالیت در بازی تجربه کسب کن و سطح خودت را بالا ببر.</p>
+</div>
+
+<div class="card">
+ <div class="section-title">
+  <h3>🪪 نام کاربری</h3>
+  <span class="badge">UNIQUE ID</span>
+ </div>
+ <p class="muted">یک نام کاربری اختصاصی و منحصربه‌فرد انتخاب کن.</p>
+ <input id="profileUsername" type="text" maxlength="20" minlength="3"
+        autocomplete="off" autocapitalize="off" spellcheck="false"
+        placeholder="مثلاً Ali_10" dir="ltr">
+ <p class="small">۳ تا ۲۰ کاراکتر؛ فقط حروف انگلیسی، عدد و زیرخط.</p>
+ <button class="gold" style="width:100%;margin-top:10px" onclick="saveProfile()">💾 ذخیره نام کاربری</button>
+</div>
+</section>
+
 <section id="page-settings" class="page">
 <div class="card">
 <h3>⚙️ تنظیمات</h3>
@@ -207,6 +1692,7 @@ input,select{width:100%;background:var(--soft);color:var(--text);border:1px soli
 <button id="nav-home" class="active" onclick="navigate('home')">🏠<br>خانه</button>
 <button id="nav-team" onclick="navigate('team')">👥<br>تیم</button>
 <button id="nav-shop" onclick="navigate('shop')">🛒<br>فروشگاه</button>
+<button id="nav-market" onclick="navigate('market')">🔄<br>بازار</button>
 <button id="nav-training" onclick="navigate('training')">🏋️<br>تمرین</button>
 <button id="nav-league" onclick="navigate('league')">🏆<br>لیگ</button>
 <button id="nav-penalty" onclick="navigate('penalty')">🥅<br>پنالتی</button>
@@ -214,16 +1700,124 @@ input,select{width:100%;background:var(--soft);color:var(--text);border:1px soli
 </nav>
 
 <script>
-const API_BASE="https://109.70.78.244";
-let initData="";
-let currentPage="home";
-let cache={};
+
+let kickoffAudio=null,kickoffMaster=null,kickoffMusicGain=null,kickoffMusicTimer=null,kickoffBeat=0;
+let kickoffMusicOn=true,kickoffSoundOn=true;
+try{
+ kickoffMusicOn=localStorage.getItem("kickoff-music")!=="off";
+ kickoffSoundOn=localStorage.getItem("kickoff-sound")!=="off";
+}catch(e){}
+
+function kickoffAudioReady(){
+ const C=window.AudioContext||window.webkitAudioContext;
+ if(!C)return false;
+ if(!kickoffAudio){
+  kickoffAudio=new C();
+  kickoffMaster=kickoffAudio.createGain();
+  kickoffMusicGain=kickoffAudio.createGain();
+  kickoffMaster.gain.value=kickoffSoundOn ? 0.16 : 0;
+  kickoffMusicGain.gain.value=kickoffMusicOn ? 0.16 : 0;
+  kickoffMaster.connect(kickoffAudio.destination);
+  kickoffMusicGain.connect(kickoffAudio.destination);
+ }
+ if(kickoffAudio.state==="suspended")kickoffAudio.resume().catch(()=>{});
+ return true;
+}
+
+function kickoffTone(freq,duration=.12,type="triangle",volume=.18,slide=0,channel="sfx"){
+ if(!kickoffAudio||!kickoffSoundOn&&channel==="sfx"||!kickoffMusicOn&&channel==="music")return;
+ const t=kickoffAudio.currentTime;
+ const o=kickoffAudio.createOscillator(),g=kickoffAudio.createGain();
+ o.type=type;
+ o.frequency.setValueAtTime(freq,t);
+ if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(35,freq+slide),t+duration);
+ g.gain.setValueAtTime(.0001,t);
+ g.gain.exponentialRampToValueAtTime(volume,t+.012);
+ g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ o.connect(g);
+ g.connect(channel==="music"?kickoffMusicGain:kickoffMaster);
+ o.start(t);
+ o.stop(t+duration+.025);
+}
+
+function kickoffMusicTick(){
+ if(!kickoffMusicOn||!kickoffAudio)return;
+ const b=kickoffBeat++%16;
+ const bass=[82,82,98,82,73,73,110,98,65,65,82,73,73,73,98,82];
+ const lead=[330,0,392,0,440,0,392,0,330,0,294,0,392,0,440,494];
+ if(b%4===0)kickoffTone(115,.19,"sine",.48,-78,"music");
+ kickoffTone(bass[b],.16,"sawtooth",.10,-8,"music");
+ if(lead[b])kickoffTone(lead[b],.10,"triangle",.055,0,"music");
+ if(b%2===1)kickoffTone(7200,.035,"square",.018,-1800,"music");
+}
+
+function kickoffStartMusic(){
+ if(!kickoffMusicOn||kickoffMusicTimer||!kickoffAudioReady())return;
+ kickoffMusicGain.gain.setTargetAtTime(.16,kickoffAudio.currentTime,.04);
+ kickoffBeat=0;
+ kickoffMusicTick();
+ kickoffMusicTimer=setInterval(kickoffMusicTick,360);
+}
+
+function kickoffSfx(kind="click"){
+ if(!kickoffSoundOn||!kickoffAudioReady())return;
+ if(kind==="shop"){
+  kickoffTone(440,.13);
+  setTimeout(()=>kickoffTone(660,.17),90);
+ }else if(kind==="success"){
+  [523,659,784,1047].forEach((n,i)=>setTimeout(()=>kickoffTone(n,.24,"triangle",.20),i*105));
+ }else{
+  kickoffTone(560,.055,"square",.055,-170);
+ }
+}
+
+function updateSoundButton(){
+ const m=document.getElementById("musicToggle");
+ const s=document.getElementById("soundToggle");
+ if(m)m.textContent=kickoffMusicOn?"🎵 موزیک روشن":"🎵 موزیک خاموش";
+ if(s)s.textContent=kickoffSoundOn?"🔊 افکت روشن":"🔇 افکت خاموش";
+}
+
+function toggleKickoffMusic(){
+ kickoffMusicOn=!kickoffMusicOn;
+ try{localStorage.setItem("kickoff-music",kickoffMusicOn?"on":"off")}catch(e){}
+ if(kickoffMusicOn){
+  kickoffStartMusic();
+ }else{
+  if(kickoffMusicTimer){clearInterval(kickoffMusicTimer);kickoffMusicTimer=null}
+  if(kickoffMusicGain&&kickoffAudio)kickoffMusicGain.gain.setTargetAtTime(0,kickoffAudio.currentTime,.04);
+ }
+ updateSoundButton();
+}
+
+function toggleKickoffSfx(){
+ kickoffSoundOn=!kickoffSoundOn;
+ try{localStorage.setItem("kickoff-sound",kickoffSoundOn?"on":"off")}catch(e){}
+ if(kickoffAudio&&kickoffMaster){
+  kickoffMaster.gain.setTargetAtTime(kickoffSoundOn ? 0.16 : 0,kickoffAudio.currentTime,.04);
+ }
+ if(kickoffSoundOn)kickoffSfx("click");
+ updateSoundButton();
+}
+
+document.addEventListener("pointerdown",()=>{if(kickoffMusicOn)kickoffStartMusic()},{passive:true});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");
+ if(b&&b.id!=="soundToggle"&&b.id!=="musicToggle")kickoffSfx("click");
+});
+
 
 function setStatus(message,error=false){
  const el=document.getElementById("status");
  el.textContent=message;
  el.style.color=error?"#ff7777":"var(--gold)";
 }
+let initData = "";
+let currentPage = "home";
+let clubSelectionRequired = false;
+const cache = {};
+
+const API_BASE = "https://109.70.78.244";
 async function api(path,payload={}){
  if(!initData) throw new Error("اطلاعات ورود بله موجود نیست.");
  const response=await fetch(API_BASE+path,{
@@ -243,86 +1837,584 @@ function el(tag,cls,text){
 }
 function money(value){return Number(value||0).toLocaleString("fa-IR")}
 function navigate(page){
+ if(clubSelectionRequired)return;
+ if(page==="shop"&&currentPage!=="shop")kickoffSfx("shop");
  currentPage=page;
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  document.getElementById("page-"+page).classList.add("active");
- document.getElementById("nav-"+page).classList.add("active");
+ const navButton=document.getElementById("nav-"+page);
+ if(navButton)navButton.classList.add("active");
  window.scrollTo(0,0);
  if(page==="home")loadHome();
  if(page==="team")loadTeam();
  if(page==="shop")loadShop();
+ if(page==="market")loadMarket();
  if(page==="training")loadTraining();
  if(page==="league")loadLeague();
  if(page==="penalty")loadPenalty();
+ if(page==="profile")loadProfile();
 }
 function updateHeader(data){
  if(data.club_name)document.getElementById("clubName").textContent=data.club_name;
  if(data.coins!==undefined)document.getElementById("coins").textContent=money(data.coins);
  if(data.crystals!==undefined)document.getElementById("crystals").textContent=money(data.crystals);
 }
+
+
+async function loadProfile(){
+ try{
+  const d=await api("/api/profile");
+  document.getElementById("profileDisplayName").textContent=d.display_name||"بازیکن Kickoff";
+  document.getElementById("profileBaleUsername").textContent=
+   "حساب بله: "+(d.bale_username?"@"+d.bale_username:"نام کاربری ثبت نشده");
+  document.getElementById("profileCustomUsername").textContent=
+   d.custom_username?"@"+d.custom_username:"هنوز انتخاب نشده";
+  document.getElementById("profileClub").textContent=d.club_name||"بدون باشگاه";
+  document.getElementById("profileLevel").textContent="LEVEL "+d.level;
+  document.getElementById("profileXP").textContent=
+   money(d.xp_current)+" / "+money(d.xp_next)+" XP";
+  document.getElementById("profileXPBar").style.width=
+   Math.max(0,Math.min(100,Number(d.progress)||0))+"%";
+  document.getElementById("profileUsername").value=d.custom_username||"";
+ }catch(e){
+  setStatus(e.message,true);
+ }
+}
+
+async function saveProfile(){
+ const input=document.getElementById("profileUsername");
+ const username=input.value.trim();
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){
+  setStatus("نام کاربری باید ۳ تا ۲۰ کاراکتر و شامل حروف انگلیسی، عدد یا _ باشد.",true);
+  return;
+ }
+ try{
+  const d=await api("/api/profile",{action:"save",username});
+  input.value=d.custom_username||username;
+  await loadProfile();
+  setStatus("نام کاربری با موفقیت ذخیره شد.");
+ }catch(e){
+  setStatus(e.message,true);
+ }
+}
+
+async function showClubSelection(){
+ clubSelectionRequired=true;
+ const overlay=document.getElementById("clubSelectionOverlay");
+ const grid=document.getElementById("clubSelectionGrid");
+ const message=document.getElementById("clubSelectionMessage");
+ overlay.style.display="flex";
+ grid.textContent="";
+ message.textContent="در حال دریافت فهرست باشگاه‌ها...";
+
+ try{
+  const data=await api("/api/clubs");
+
+  if(data.has_club){
+   clubSelectionRequired=false;
+   overlay.style.display="none";
+   await loadHome();
+   return;
+  }
+
+  message.textContent="باشگاه موردنظرت را انتخاب کن:";
+  (data.clubs||[]).forEach(club=>{
+   const button=el("button","club-choice"+(club.available?"":" busy"));
+   const name=el("span","",club.name);
+   const status=el("small","",club.available?"آزاد · انتخاب باشگاه":"اشغال‌شده");
+   button.append(name,status);
+   button.disabled=!club.available;
+   if(club.available){
+    button.onclick=()=>chooseInitialClub(club.name,button);
+   }
+   grid.append(button);
+  });
+
+  if(!data.clubs||!data.clubs.length){
+   message.textContent="فهرست باشگاه‌ها خالی است.";
+  }
+ }catch(e){
+  message.textContent=e.message||"دریافت باشگاه‌ها ناموفق بود.";
+  const retry=el("button","gold","تلاش دوباره");
+  retry.style.marginTop="12px";
+  retry.onclick=showClubSelection;
+  grid.append(retry);
+ }
+}
+
+async function chooseInitialClub(name,button){
+ if(!clubSelectionRequired)return;
+ button.disabled=true;
+ button.querySelector("small").textContent="در حال ثبت انتخاب...";
+
+ try{
+  const result=await api("/api/club/choose",{club_name:name});
+  clubSelectionRequired=false;
+  document.getElementById("clubSelectionOverlay").style.display="none";
+  setStatus("باشگاه "+result.club_name+" انتخاب شد. ۱۰۰۰ سکه هدیه دریافت کردی.");
+  await loadHome();
+ }catch(e){
+  setStatus(e.message,true);
+  await showClubSelection();
+ }
+}
+
 async function loadHome(){
  try{
   const data=await api("/api/me");
+  if(data.needs_club){await showClubSelection();return;}
+  clubSelectionRequired=false;
+  document.getElementById("clubSelectionOverlay").style.display="none";
   cache.home=data;updateHeader(data);
   const players=data.players||[];
   const ratings=players.map(p=>Number(p.rating)).filter(Number.isFinite);
   document.getElementById("playerCount").textContent=money(players.length);
-  document.getElementById("teamPower").textContent=ratings.length?Math.round(ratings.reduce((a,b)=>a+b,0)/ratings.length):"---";
+  document.getElementById("teamPower").textContent=data.team_power!==undefined?Math.round(Number(data.team_power)):"---";
   document.getElementById("homeFormation").textContent=data.formation||"4-3-3";
   setStatus("اطلاعات باشگاه با موفقیت دریافت شد.");
  }catch(e){setStatus(e.message,true)}
 }
 async function loadTeam(){
  try{
-  const data=await api("/api/team");cache.team=data;updateHeader(data);
-  document.getElementById("teamFormation").textContent=data.formation||"4-3-3";
-  const lineup=document.getElementById("lineupList");lineup.textContent="";
-  if(!data.lineup?.length)lineup.append(el("div","empty","ترکیب چیدمان‌شده‌ای پیدا نشد."));
-  else data.lineup.forEach(slot=>{
-   const row=el("div","player");
-   const info=el("div","player-info");
-   info.append(el("b","",slot.slot_label||slot.slot_key),el("span","small",slot.player_id?"شناسه بازیکن: "+slot.player_id:"خالی"));
-   row.append(info,el("span","tag",slot.slot_key||""));
-   lineup.append(row);
+  const data=await api("/api/team");
+  cache.team=data;
+  updateHeader(data);
+
+  const formation=data.formation||"4-3-3";
+  document.getElementById("teamFormation").textContent=formation;
+
+  const pitch=document.getElementById("lineupList");
+  pitch.querySelectorAll(".pitch-player,.pitch-loading").forEach(n=>n.remove());
+
+  const players=data.players||[];
+  const playerMap=new Map(players.map(p=>[String(p.id),p]));
+
+  const positions={
+   "4-3-3":{
+    GK:[50,88],LB:[16,70],CB1:[39,70],CB2:[61,70],RB:[84,70],
+    CDM:[50,54],CM1:[34,39],CM2:[66,39],
+    LW:[16,18],ST:[50,13],RW:[84,18]
+   },
+   "4-4-2":{
+    GK:[50,88],LB:[16,70],CB1:[39,70],CB2:[61,70],RB:[84,70],
+    LM:[16,43],CM1:[39,43],CM2:[61,43],RM:[84,43],
+    ST1:[38,17],ST2:[62,17]
+   },
+   "3-5-2":{
+    GK:[50,88],CB1:[25,70],CB2:[50,73],CB3:[75,70],
+    LWB:[10,47],CDM:[35,49],CM:[50,38],CAM:[65,49],RWB:[90,47],
+    ST1:[38,17],ST2:[62,17]
+   }
+  };
+
+  const coords=positions[formation]||positions["4-3-3"];
+  const used=new Set();
+  let starters=0;
+
+  (data.lineup||[]).forEach(slot=>{
+   const player=playerMap.get(String(slot.player_id));
+   const pos=coords[slot.slot_key];
+   if(!player||!pos)return;
+
+   used.add(String(player.id));
+   starters++;
+
+   const card=el("div","pitch-player");
+   card.style.left=pos[0]+"%";
+   card.style.top=pos[1]+"%";
+
+   const img=el("img","");
+   img.src="/preview/player_photos/"+encodeURIComponent(player.id)+".jpg";
+   img.alt=player.player_name||"بازیکن";
+   img.loading="lazy";
+   img.onerror=function(){
+    this.style.display="none";
+   };
+
+   const rating=el("span","pitch-rating",money(player.rating));
+   const name=el("span","pitch-name",player.player_name||"بازیکن");
+   const position=el("span","pitch-position",slot.slot_key);
+
+   card.append(img,rating,name,position);
+   pitch.append(card);
   });
-  const list=document.getElementById("teamPlayers");list.textContent="";
-  if(!data.players?.length)list.append(el("div","empty","بازیکنی ثبت نشده است."));
-  else data.players.forEach(p=>{
-   const row=el("div","player"),info=el("div","player-info");
-   info.append(el("b","",p.player_name),el("span","small",(p.position||"نامشخص")+" · "+(p.status||"")));
-   row.append(info,el("span","tag","قدرت "+money(p.rating)));
-   list.append(row);
-  });
-  setStatus("اطلاعات تیم به‌روز شد.");
- }catch(e){setStatus(e.message,true)}
+
+  if(starters===0){
+   const empty=el("div","pitch-loading","ترکیب اصلی هنوز چیده نشده است.");
+   pitch.append(empty);
+  }
+
+  document.getElementById("startingCount").textContent=money(starters)+" بازیکن";
+
+  const reserves=players.filter(p=>!used.has(String(p.id)));
+  const list=document.getElementById("teamPlayers");
+  list.textContent="";
+
+  document.getElementById("reserveCount").textContent=money(reserves.length)+" نفر";
+
+  if(!reserves.length){
+   list.append(el("div","empty","بازیکن ذخیره‌ای ثبت نشده است."));
+  }else{
+   reserves.forEach(p=>{
+    const row=el("div","reserve-player");
+    const img=el("img","");
+    img.src="/preview/player_photos/"+encodeURIComponent(p.id)+".jpg";
+    img.alt=p.player_name||"بازیکن";
+    img.loading="lazy";
+    img.onerror=function(){this.style.display="none"};
+
+    const info=el("div","reserve-info");
+    info.append(
+     el("b","",p.player_name||"بازیکن"),
+     el("small","",(p.position||"نامشخص")+" · "+(p.status||"ذخیره"))
+    );
+
+    row.append(img,info,el("span","reserve-rating",money(p.rating)));
+    list.append(row);
+   });
+  }
+
+  setStatus("ترکیب و بازیکنان باشگاه به‌روز شدند.");
+ }catch(e){
+  setStatus(e.message,true);
+ }
 }
 async function loadShop(){
- const list=document.getElementById("shopList");list.textContent="در حال دریافت فروشگاه...";
+ const list=document.getElementById("shopList");
+ list.textContent="در حال دریافت فروشگاه...";
  try{
-  const data=await api("/api/shop");cache.shop=data;updateHeader(data);list.textContent="";
-  (data.items||[]).forEach(item=>{
-   const row=el("div","item"),info=el("div","player-info");
-   info.append(el("b","",item.fa||item.name),el("span","small",(item.position||"")+" · قدرت "+money(item.rating)+" · سن "+money(item.age)));
-   const side=el("div","");
-   side.append(el("div","tag",money(item.price)+" سکه"));
+  const data=await api("/api/shop");
+  cache.shop=data;
+  updateHeader(data);
+  list.textContent="";
+  list.className="shop-grid";
+
+  const shopImages={
+   zlatan:"zlatan.jpg",
+   bale:"bale.jpg",
+   suarez:"suarez.jpg",
+   ramos:"ramos.jpg",
+   iniesta:"iniesta.jpg",
+   cavani:"cavani.jpg",
+   pique:"pique.jpg"
+  };
+
+  (data.items||[]).filter(item=>shopImages[item.key]).forEach(item=>{
+   const card=el("div","shop-card");
+   const image=document.createElement("img");
+   image.className="shop-player-image";
+   image.src="/preview/assets/shop_players/"+shopImages[item.key];
+   image.alt=item.fa||item.name;
+   image.loading="lazy";
+   card.append(image);
+
+   const info=el("div","shop-player-info");
+   info.append(
+    el("b","shop-player-name",item.fa||item.name),
+    el("span","shop-player-meta",(item.position||"")+" · قدرت "+money(item.rating)),
+    el("span","shop-player-age","سن "+money(item.age))
+   );
+   card.append(info);
+
+   card.append(el("div","shop-player-price",money(item.price)+" سکه"));
+
    const btn=el("button",item.owned?"secondary":"gold",item.owned?"خریداری‌شده":"خرید");
    btn.disabled=!!item.owned;
    btn.onclick=()=>buyPlayer(item.key,btn);
-   side.append(btn);row.append(info,side);list.append(row);
+   card.append(btn);
+
+   list.append(card);
   });
+
   setStatus("فروشگاه آماده است.");
- }catch(e){list.textContent="";setStatus(e.message,true)}
+ }catch(e){
+  list.textContent="";
+  setStatus(e.message,true);
+ }
 }
 async function buyPlayer(key,button){
  if(!confirm("خرید این بازیکن انجام شود؟"))return;
  button.disabled=true;button.textContent="در حال خرید...";
  try{
   const data=await api("/api/shop/buy",{key});
+  kickoffSfx("success");
   setStatus(data.message||"خرید موفق بود.");
   await loadShop();
  }catch(e){button.disabled=false;button.textContent="خرید";setStatus(e.message,true)}
 }
+
+
+function marketPlayerVisual(name){
+ const wrap=el("div","market-player-visual");
+ const n=String(name||"").toLowerCase();
+ const photos=[
+  ["sergio ramos","shop_players/ramos.jpg"],
+  ["luis suarez","shop_players/suarez.jpg"],
+  ["andres iniesta","shop_players/iniesta.jpg"],
+  ["gareth bale","shop_players/bale.jpg"],
+  ["edinson cavani","shop_players/cavani.jpg"],
+  ["zlatan ibrahimovic","shop_players/zlatan.jpg"],
+  ["gerard pique","shop_players/pique.jpg"],
+  ["erling haaland","market_players/erling_haaland.jpg"],
+  ["lamine yamal","market_players/lamine_yamal.jpg"],
+  ["kylian mbappe","market_players/kylian_mbappe.jpg"],
+  ["lionel messi","players/messi.jpg"],
+  ["cristiano ronaldo","players/cristiano_ronaldo.jpg"],
+  ["ronaldinho","players/ronaldinho.jpg"],
+  ["ronaldo nazario","players/ronaldo_nazario.jpg"],
+  ["diego maradona","players/maradona.jpg"]
+ ];
+ const match=photos.find(([key])=>n.includes(key));
+ if(match){
+  const img=document.createElement("img");
+  img.src="/preview/assets/"+match[1]+"?v=20261223b";
+  img.alt=name||"بازیکن";
+  img.loading="lazy";
+  img.onerror=()=>{
+   img.remove();
+   wrap.append(el("span","market-player-placeholder","⚽"));
+  };
+  wrap.append(img);
+ }else{
+  wrap.append(el("span","market-player-placeholder","⚽"));
+ }
+ return wrap;
+}
+
+function renderOwnMarketPlayers(players,select){
+ const host=document.getElementById("marketOwnPlayers");
+ host.textContent="";
+ if(!players.length){
+  host.append(el("div","market-empty","بازیکن آماده فروش نداری. بازیکنان در حال تمرین قابل آگهی نیستند."));
+  return;
+ }
+ host.append(el("div","market-own-caption","برای انتخاب بازیکن، کارت او را لمس کن:"));
+ const grid=el("div","market-own-grid");
+ players.forEach(p=>{
+  const card=el("div","market-own-card");
+  card.append(marketPlayerVisual(p.player_name));
+  const info=el("div","market-own-info");
+  info.append(
+   el("b","",p.player_name),
+   el("span","",(p.position||"")+" · قدرت "+money(p.rating))
+  );
+  card.append(info);
+  const choose=el("button","secondary","انتخاب");
+  const selectPlayer=()=>{
+   select.value=String(p.id);
+   grid.querySelectorAll(".market-own-card").forEach(x=>x.classList.remove("selected"));
+   card.classList.add("selected");
+  };
+  choose.onclick=selectPlayer;
+  card.onclick=selectPlayer;
+  card.append(choose);
+  grid.append(card);
+ });
+ host.append(grid);
+}
+async function loadMarket(){
+ const ids=["marketListings","myMarketListings","marketIncoming","marketOutgoing","marketHistory"];
+ ids.forEach(id=>document.getElementById(id).textContent="در حال دریافت...");
+ const playerSelect=document.getElementById("marketPlayer");
+ playerSelect.innerHTML="";
+ playerSelect.append(new Option("در حال دریافت بازیکنان...",""));
+ try{
+  const data=await api("/api/transfer/market");
+  cache.market=data;
+  updateHeader(data);
+  document.getElementById("marketWallet").textContent="💰 موجودی: "+money(data.coins)+" سکه";
+
+  playerSelect.textContent="";
+  playerSelect.append(new Option("انتخاب بازیکن برای فروش",""));
+  (data.own_players||[]).forEach(p=>{
+   playerSelect.append(new Option(
+    p.player_name+" | قدرت "+money(p.rating)+" | "+(p.position||""),
+    p.id
+   ));
+  });
+  renderOwnMarketPlayers(data.own_players||[],playerSelect);
+
+  const listings=document.getElementById("marketListings");
+  listings.textContent="";
+  if(!(data.listings||[]).length){
+   listings.append(el("div","market-empty","فعلاً بازیکنی برای فروش ثبت نشده است."));
+  }
+  (data.listings||[]).forEach(item=>{
+   const row=el("div","market-row");
+   const info=el("div","market-info");
+   info.append(
+    el("b","",item.player_name),
+    el("div","market-meta",(item.seller_club||"")+" · "+(item.position||"")+" · قدرت "+money(item.rating))
+   );
+   const side=el("div","");
+   side.append(el("div","market-price",money(item.asking_price)+" سکه"));
+   const actions=el("div","market-actions");
+   if(item.seller_club!==data.club_name){
+    const offer=el("button","gold","پیشنهاد خرید");
+    offer.onclick=()=>submitMarketOffer(item.listing_id,item.player_name,item.asking_price,offer);
+    actions.append(offer);
+   }else{
+    actions.append(el("span","market-meta","آگهی باشگاه شما"));
+   }
+   side.append(actions);
+   row.append(marketPlayerVisual(item.player_name),info,side);
+   listings.append(row);
+  });
+
+  const mine=document.getElementById("myMarketListings");
+  mine.textContent="";
+  if(!(data.my_listings||[]).length){
+   mine.append(el("div","market-empty","هنوز آگهی فعالی ثبت نکرده‌ای."));
+  }
+  (data.my_listings||[]).forEach(item=>{
+   const row=el("div","market-row");
+   const info=el("div","market-info");
+   info.append(
+    el("b","",item.player_name),
+    el("div","market-meta","قدرت "+money(item.rating)+" · "+money(item.offers_count)+" پیشنهاد")
+   );
+   const side=el("div","");
+   side.append(el("div","market-price",money(item.asking_price)+" سکه"));
+   const cancel=el("button","secondary","لغو آگهی");
+   cancel.onclick=()=>cancelMarketListing(item.listing_id,cancel);
+   side.append(cancel);
+   row.append(marketPlayerVisual(item.player_name),info,side);
+   mine.append(row);
+  });
+
+  const incoming=document.getElementById("marketIncoming");
+  incoming.textContent="";
+  if(!(data.incoming_offers||[]).length){
+   incoming.append(el("div","market-empty","پیشنهاد دریافتی نداری."));
+  }
+  (data.incoming_offers||[]).forEach(item=>{
+   const row=el("div","market-row");
+   const info=el("div","market-info");
+   info.append(
+    el("b","",item.player_name),
+    el("div","market-meta","پیشنهاد از "+item.buyer_club+" · قدرت "+money(item.rating))
+   );
+   const side=el("div","");
+   side.append(el("div","market-price",money(item.offer_price)+" سکه"));
+   const actions=el("div","market-actions");
+   const accept=el("button","green","پذیرش");
+   accept.onclick=()=>respondMarketOffer(item.offer_id,"accept",accept);
+   const reject=el("button","secondary","رد");
+   reject.onclick=()=>respondMarketOffer(item.offer_id,"reject",reject);
+   actions.append(accept,reject);
+   side.append(actions);
+   row.append(marketPlayerVisual(item.player_name),info,side);
+   incoming.append(row);
+  });
+
+  const outgoing=document.getElementById("marketOutgoing");
+  outgoing.textContent="";
+  if(!(data.outgoing_offers||[]).length){
+   outgoing.append(el("div","market-empty","هنوز پیشنهادی ارسال نکرده‌ای."));
+  }
+  (data.outgoing_offers||[]).forEach(item=>{
+   const row=el("div","market-row");
+   const info=el("div","market-info");
+   info.append(
+    el("b","",item.player_name),
+    el("div","market-meta","فروشنده: "+item.seller_club)
+   );
+   const side=el("div","");
+   side.append(
+    el("div","market-price",money(item.offer_price)+" سکه"),
+    el("div","market-meta",marketStatus(item.status))
+   );
+   row.append(marketPlayerVisual(item.player_name),info,side);
+   outgoing.append(row);
+  });
+
+  const history=document.getElementById("marketHistory");
+  history.textContent="";
+  if(!(data.history||[]).length){
+   history.append(el("div","market-empty","تاریخچه‌ای برای نمایش وجود ندارد."));
+  }
+  (data.history||[]).forEach(item=>{
+   const row=el("div","market-row");
+   const info=el("div","market-info");
+   info.append(
+    el("b","",item.player_name),
+    el("div","market-meta",item.from_club+" ← "+item.to_club)
+   );
+   row.append(marketPlayerVisual(item.player_name),info,el("div","market-price",money(item.price)+" سکه"));
+   history.append(row);
+  });
+  setStatus("بازار نقل‌وانتقالات بروزرسانی شد.");
+ }catch(e){
+  ids.forEach(id=>document.getElementById(id).textContent="خطا: "+e.message);
+  setStatus(e.message,true);
+ }
+}
+function marketStatus(status){
+ const labels={
+  pending:"در انتظار پاسخ",
+  accepted:"پذیرفته‌شده",
+  rejected:"ردشده",
+  cancelled:"لغوشده"
+ };
+ return labels[status]||status||"نامشخص";
+}
+async function createMarketListing(){
+ const player_id=Number(document.getElementById("marketPlayer").value);
+ const asking_price=Number(document.getElementById("marketPrice").value);
+ if(!player_id){setStatus("ابتدا بازیکن را انتخاب کن.",true);return}
+ if(!Number.isSafeInteger(asking_price)||asking_price<=0){
+  setStatus("قیمت معتبر وارد کن.",true);return;
+ }
+ if(!confirm("بازیکن با قیمت "+money(asking_price)+" سکه در بازار قرار بگیرد؟"))return;
+ try{
+  const data=await api("/api/transfer/list",{player_id,asking_price});
+  kickoffSfx("success");
+  setStatus(data.message||"آگهی ثبت شد.");
+  document.getElementById("marketPrice").value="";
+  await loadMarket();
+ }catch(e){setStatus(e.message,true)}
+}
+async function submitMarketOffer(listing_id,player_name,asking_price,button){
+ const raw=prompt(
+  "مبلغ پیشنهاد خرید برای "+player_name+" را به سکه وارد کن.\nقیمت درخواستی: "+money(asking_price)
+ );
+ if(raw===null)return;
+ const offer_price=Number(raw);
+ if(!Number.isSafeInteger(offer_price)||offer_price<=0){
+  setStatus("مبلغ پیشنهاد معتبر نیست.",true);return;
+ }
+ if(!confirm("ارسال پیشنهاد "+money(offer_price)+" سکه‌ای برای "+player_name+"؟"))return;
+ button.disabled=true;
+ try{
+  const data=await api("/api/transfer/offer",{listing_id,offer_price});
+  setStatus(data.message||"پیشنهاد ارسال شد.");
+  await loadMarket();
+ }catch(e){button.disabled=false;setStatus(e.message,true)}
+}
+async function cancelMarketListing(listing_id,button){
+ if(!confirm("این آگهی لغو شود؟ پیشنهادهای دریافتی نیز لغو می‌شوند."))return;
+ button.disabled=true;
+ try{
+  const data=await api("/api/transfer/cancel",{listing_id});
+  setStatus(data.message||"آگهی لغو شد.");
+  await loadMarket();
+ }catch(e){button.disabled=false;setStatus(e.message,true)}
+}
+async function respondMarketOffer(offer_id,decision,button){
+ const question=decision==="accept"
+  ?"پیشنهاد را می‌پذیری؟ با تأیید، بازیکن و سکه‌ها منتقل می‌شوند."
+  :"این پیشنهاد رد شود؟";
+ if(!confirm(question))return;
+ button.disabled=true;
+ try{
+  const data=await api("/api/transfer/offer/respond",{offer_id,decision});
+  kickoffSfx("success");
+  setStatus(data.message||"پاسخ پیشنهاد ثبت شد.");
+  await loadMarket();
+ }catch(e){button.disabled=false;setStatus(e.message,true)}
+}
+
 async function loadTraining(){
  try{
   const data=await api("/api/training");cache.training=data;updateHeader(data);
@@ -407,17 +2499,39 @@ function refreshCurrent(){
  else if(currentPage==="training")loadTraining();
  else if(currentPage==="league")loadLeague();
  else if(currentPage==="penalty")loadPenalty();
+ else if(currentPage==="settings"){
+  api("/api/me").then(data=>{
+   updateHeader(data);
+   setStatus("اطلاعات حساب و کیف پول به‌روز شد.");
+  }).catch(e=>setStatus(e.message,true));
+ }
 }
 async function startApp(){
- if(!window.Bale||!Bale.WebApp){setStatus("این برنامه را از داخل پیام‌رسان بله باز کن.",true);return}
- Bale.WebApp.ready();
- initData=Bale.WebApp.initData||"";
- if(!initData){setStatus("اطلاعات ورود بله دریافت نشد. برنامه را از داخل بله باز کن.",true);return}
- try{
-  const theme=localStorage.getItem("kickoff-theme");
-  if(theme==="light")document.body.classList.add("light");
- }catch(e){}
- await loadHome();
+ try {
+  if(!window.Bale||!window.Bale.WebApp){
+   setStatus("خطا: SDK بله شناسایی نشد.",true);
+   return;
+  }
+  initData=window.Bale.WebApp.initData||"";
+  if(!initData){
+   const searchKeys=[...new URLSearchParams(location.search).keys()];
+   const hashKeys=[...new URLSearchParams(location.hash.replace(/^#/,"")).keys()];
+   setStatus("اطلاعات ورود بله دریافت نشد | Query: "+(searchKeys.join(",")||"none")+" | Hash: "+(hashKeys.join(",")||"none"),true);
+   return;
+  }
+  try{
+   const theme=localStorage.getItem("kickoff-theme");
+   if(theme==="light")document.body.classList.add("light");
+  }catch(e){}
+  await loadHome();
+ } catch(e) {
+  setStatus("خطای شروع بازی: "+(e?.message||String(e)),true);
+ } finally {
+  window.setTimeout(()=>{
+   const loader=document.getElementById("kickoffLoading");
+   if(loader)loader.classList.add("hidden");
+  },500);
+ }
 }
 
 let penaltyState=null, penaltyPoll=null;
@@ -527,7 +2641,61 @@ async function choosePenalty(match_id,direction){
  }catch(e){setStatus(e.message,true);}
 }
 
-window.addEventListener("load",startApp);
+
+window.addEventListener("load",()=>{updateSoundButton();startApp()});
 </script>
+
+<script>
+let wheelAngle = 0;
+let wheelBusy = false;
+const wheelIcons = ["🪙","💎","🎁","⭐","🪙","🏆","💎","🎉"];
+const wheelNames = [
+    "سکه","کریستال","هدیه","ستاره",
+    "سکه","جام","کریستال","جشن"
+];
+
+(function(){
+    const disc = document.getElementById("wheelDisc");
+    wheelIcons.forEach((icon,i)=>{
+        const label = document.createElement("span");
+        label.className = "wheel-label";
+        label.textContent = icon;
+        const angle = i*45+22.5;
+        label.style.transform =
+            `translate(-50%,-50%) rotate(${angle}deg) translateY(calc(-1 * min(28vw,112px))) rotate(${-angle}deg)`;
+        disc.appendChild(label);
+    });
+})();
+
+function spinVisualWheel(){
+    if(wheelBusy) return;
+
+    wheelBusy = true;
+    const btn = document.getElementById("wheelSpinBtn");
+    const disc = document.getElementById("wheelDisc");
+    const result = document.getElementById("wheelResult");
+
+    btn.disabled = true;
+    btn.textContent = "در حال چرخش...";
+    result.textContent = "";
+
+    const index = Math.floor(Math.random()*8);
+    const target = (360-(index*45+22.5))%360;
+    const current = wheelAngle%360;
+    const delta = (target-current+360)%360;
+
+    wheelAngle += 360*6 + delta;
+    disc.style.transform = `rotate(${wheelAngle}deg)`;
+
+    setTimeout(()=>{
+        result.textContent =
+            wheelIcons[index]+" نتیجه: "+wheelNames[index];
+        btn.disabled = false;
+        btn.textContent = "🎡 دوباره بچرخون";
+        wheelBusy = false;
+    },5100);
+}
+</script>
+
 </body>
 </html>
